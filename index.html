@@ -93,13 +93,8 @@ h1, h2, h3, .button, .tag { font-style: italic; }
 .demo { position: relative; width: 100%; aspect-ratio: 5 / 3; overflow: hidden; background: #0b0d0f; }
 .demo iframe { position: absolute; left: 0; top: 0; width: 1280px; height: 768px; border: 0; background: #0b0d0f; color-scheme: dark; transform-origin: 0 0; pointer-events: none; }
 
-/* Tape: a slanted lime strip between hero and sections, the key facts running along it */
-.tape { background: var(--lime); color: var(--ink); transform: rotate(-2deg); margin: 30px -40px 0; overflow: hidden;
-  box-shadow: 0 0 60px rgba(212,245,60,.2); }
-.tape div { display: flex; width: max-content; animation: run 40s linear infinite; }
-.tape span { font: italic 900 26px/1 Barlow; letter-spacing: .06em; text-transform: uppercase; padding: 14px 0; white-space: nowrap; }
-.tape span::after { content: "◆"; font-size: 14px; vertical-align: 4px; margin: 0 26px; }
-@keyframes run { to { transform: translateX(-50%); } }
+/* Key facts, quiet chips under the stage */
+.stage-chips { margin-top: 34px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
 
 /* Sections: numbered italic heads, a huge outlined word in the back */
 section { position: relative; padding: 110px 0 40px; }
@@ -185,8 +180,7 @@ footer .wrap { display: flex; gap: 20px; align-items: center; justify-content: s
   .caption b { font-size: 24px; }
   .caption .who { display: none; }
   .tablet { padding: 8px; border-radius: 18px; }
-  .tape span { font-size: 19px; padding: 11px 0; }
-  .tape span::after { margin: 0 16px; }
+  .stage-chips { display: none; }
   section { padding-top: 84px; }
   section::before { top: 30px; }
   .app h3 { font-size: 42px; }
@@ -241,13 +235,10 @@ footer .wrap { display: flex; gap: 20px; align-items: center; justify-content: s
         <span></span>
         <div class="caption" style="--color: var(--blue)"><span class="tag">Padel Punto Panel</span><b><span class="who">The tablet </span>shows.</b></div>
       </div>
+      <div class="stage-chips"><span class="chip">One tap per point</span><span class="chip">No phone</span><span class="chip">No internet</span><span class="chip">Free</span></div>
     </div>
   </div>
-  <div class="tape" aria-label="One tap per point. No phone. No internet. Free. Open source.">
-    <div aria-hidden="true"><span>One tap per point</span><span>No phone</span><span>No internet</span><span>Free</span><span>Open source</span><span>One tap per point</span><span>No phone</span><span>No internet</span><span>Free</span><span>Open source</span><span>One tap per point</span><span>No phone</span><span>No internet</span><span>Free</span><span>Open source</span><span>One tap per point</span><span>No phone</span><span>No internet</span><span>Free</span><span>Open source</span></div>
-  </div>
 </div>
-
 <section id="how" data-word="Play">
   <div class="wrap">
     <div class="section-head"><span class="num">01</span><h2>How it works</h2><span class="tag dim">3 steps</span></div>

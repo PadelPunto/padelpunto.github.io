@@ -47,15 +47,24 @@ header nav a:hover { background: var(--row); color: var(--white); }
 .button { font: 800 18px Barlow; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; padding: 13px 24px;
   border-radius: 10px; background: var(--row); border: 1px solid var(--line); }
 .button.primary { background: var(--lime); color: var(--ink); border-color: var(--lime); box-shadow: 0 0 30px rgba(212,245,60,.25); }
-.stage { position: relative; max-width: 940px; margin: 56px auto 0; }
+/* Stage: watch and tablet side by side with equal height and weight, linked by Bluetooth.
+   Column ratio 0.575 : 1 makes the watch picture as tall as the tablet frame. */
+.stage { max-width: 980px; margin: 60px auto 0; display: grid; grid-template-columns: .575fr 90px 1fr; align-items: center; row-gap: 22px; }
+.device { margin: 0; }
+.device figcaption { margin-top: 20px; text-align: center; }
+.device figcaption .label { display: block; color: var(--color); margin-bottom: 4px; }
+.device figcaption b { font: 900 34px/1 Barlow; text-transform: uppercase; }
+.link { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--muted); align-self: center; margin-top: -54px; }
+.link i { width: 100%; height: 6px; background: radial-gradient(circle, var(--lime) 2.5px, transparent 3px) 0 0 / 12px 6px repeat-x; }
+.link span { font: 600 13px Barlow; letter-spacing: .2em; text-transform: uppercase; }
 .tablet { background: #050607; border-radius: 34px; padding: 18px; box-shadow: 0 0 0 2px #2a2f35, 0 40px 100px rgba(0,0,0,.7); }
 .tablet .demo { border-radius: 18px; clip-path: inset(0 round 18px); }
 /* Live demo: the Panel runs at real tablet size (1280 × 768) and is scaled down as a whole,
    so nothing gets cut off in small frames (see the script at the end). */
 .demo { position: relative; width: 100%; aspect-ratio: 5 / 3; overflow: hidden; background: #0b0d0f; }
 .demo iframe { position: absolute; left: 0; top: 0; width: 1280px; height: 768px; border: 0; background: #0b0d0f; color-scheme: dark; transform-origin: 0 0; pointer-events: none; }
-.stage .watch { position: absolute; right: -40px; bottom: -50px; width: 210px; filter: drop-shadow(0 24px 40px rgba(0,0,0,.7)); }
-.stage .stage-chips { margin-top: 26px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.stage .watch { display: block; width: 100%; filter: drop-shadow(0 24px 40px rgba(0,0,0,.7)); }
+.stage .stage-chips { grid-column: 1 / -1; margin-top: 18px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
 
 /* Sections */
 section { padding: 96px 0 40px; }
@@ -114,9 +123,16 @@ footer .wrap { display: flex; gap: 20px; align-items: center; justify-content: s
   .row { grid-template-columns: 64px 1fr; }
   .row .number { height: 64px; font-size: 44px; }
   .row .chip { display: none; }
-  .stage .watch { width: 96px; right: -6px; bottom: -62px; }
+  .stage { grid-template-columns: .62fr 26px 1fr; margin-top: 44px; }
   .stage .stage-chips { display: none; }
-  .stage { margin-bottom: 70px; }
+  .link { margin-top: -40px; }
+  .link span { display: none; }
+  .device figcaption { margin-top: 12px; }
+  .device figcaption .label { font-size: 11px; letter-spacing: .14em; }
+  .device figcaption b { font-size: 22px; }
+  .device figcaption .who { display: none; }
+  .stage { align-items: end; }
+  .link { align-self: center; }
   .tablet { padding: 8px; border-radius: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
@@ -141,8 +157,15 @@ footer .wrap { display: flex; gap: 20px; align-items: center; justify-content: s
       <a class="button" href="#how">How it works</a>
     </div>
     <div class="stage">
-      <div class="tablet"><div class="demo"><iframe src="panel/arena.html?demo&amp;lang=en" title="Padel Punto Panel, live demo" loading="lazy" tabindex="-1"></iframe></div></div>
-      <img class="watch" src="images/match.png" alt="Padel Punto on the watch">
+      <figure class="device" style="--color: var(--green)">
+        <img class="watch" src="images/match.png" alt="Padel Punto on the watch">
+        <figcaption><span class="label">Padel Punto</span><b><span class="who">The watch </span>counts.</b></figcaption>
+      </figure>
+      <div class="link" aria-hidden="true"><span>Bluetooth</span><i></i></div>
+      <figure class="device" style="--color: var(--blue)">
+        <div class="tablet"><div class="demo"><iframe src="panel/arena.html?demo&amp;lang=en" title="Padel Punto Panel, live demo" loading="lazy" tabindex="-1"></iframe></div></div>
+        <figcaption><span class="label">Padel Punto Panel</span><b><span class="who">The tablet </span>shows.</b></figcaption>
+      </figure>
       <div class="stage-chips"><span class="chip">One tap per point</span><span class="chip">No phone</span><span class="chip">No internet</span><span class="chip">Free</span></div>
     </div>
   </div>

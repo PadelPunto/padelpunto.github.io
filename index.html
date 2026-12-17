@@ -5,24 +5,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Padel Punto – count on your watch, see it big at the court</title>
 <meta name="description" content="Padel Punto keeps the padel score on your Amazfit watch and shows it live on a tablet at the court. Free and open source.">
-<link rel="icon" href="bilder/logo.svg">
+<link rel="icon" href="images/logo.svg">
 <style>
 /* Padel Punto website. Speaks the language of the Panel: narrow capitals (Barlow), dark rows,
    lime only for "live" and points, team colours for the two apps (green = watch, blue = tablet). */
-@font-face { font-family: Barlow; font-weight: 600; src: url(schriften/BarlowCondensed-SemiBold.ttf); }
-@font-face { font-family: Barlow; font-weight: 800; src: url(schriften/BarlowCondensed-ExtraBold.ttf); }
-@font-face { font-family: Barlow; font-weight: 900; src: url(schriften/BarlowCondensed-Black.ttf); }
-@font-face { font-family: Ubuntu; font-weight: 500; src: url(schriften/Ubuntu-Medium.ttf); }
-@font-face { font-family: Ubuntu; font-weight: 700; src: url(schriften/Ubuntu-Bold.ttf); }
+@font-face { font-family: Barlow; font-weight: 600; src: url(fonts/BarlowCondensed-SemiBold.ttf); }
+@font-face { font-family: Barlow; font-weight: 800; src: url(fonts/BarlowCondensed-ExtraBold.ttf); }
+@font-face { font-family: Barlow; font-weight: 900; src: url(fonts/BarlowCondensed-Black.ttf); }
+@font-face { font-family: Ubuntu; font-weight: 500; src: url(fonts/Ubuntu-Medium.ttf); }
+@font-face { font-family: Ubuntu; font-weight: 700; src: url(fonts/Ubuntu-Bold.ttf); }
 :root { --lime: #d4f53c; --ink: #0b0d0f; --row: #1b1f23; --tile: #101316; --muted: #8b939b; --white: #f2f4f5;
-  --gruen: #5ee08a; --blau: #6aa8ff; --line: rgba(255,255,255,.07); }
+  --green: #5ee08a; --blue: #6aa8ff; --line: rgba(255,255,255,.07); }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--ink); color: var(--white); font: 500 17px/1.6 Ubuntu, system-ui, sans-serif; }
 a { color: inherit; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-.wort { font: 700 21px Ubuntu; text-decoration: none; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
-.wort b { color: var(--lime); }
-.wort img { width: 36px; }
+.wordmark { font: 700 21px Ubuntu; text-decoration: none; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.wordmark b { color: var(--lime); }
+.wordmark img { width: 36px; }
 .label { font: 600 14px Barlow; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); }
 .live { display: inline-flex; align-items: center; gap: 7px; background: var(--lime); color: var(--ink);
   font: 800 15px Barlow; letter-spacing: .12em; text-transform: uppercase; padding: 3px 10px; border-radius: 6px; }
@@ -30,7 +30,7 @@ a { color: inherit; }
 @keyframes blink { 50% { opacity: .25; } }
 .chip { font: 800 15px Barlow; letter-spacing: .1em; background: var(--row); color: var(--muted); padding: 4px 12px; border-radius: 6px; }
 
-/* Kopf wie die Kopfzeile des Panels */
+/* Header, like the header row of the Panel */
 header { border-bottom: 1px solid var(--line); }
 header .wrap { display: flex; align-items: center; gap: 14px; height: 72px; }
 header nav { margin-left: auto; display: flex; gap: 8px; }
@@ -38,63 +38,63 @@ header nav a { text-decoration: none; font: 800 15px Barlow; letter-spacing: .12
   padding: 6px 12px; border-radius: 6px; }
 header nav a:hover { background: var(--row); color: var(--white); }
 
-/* Start */
-.start { padding: 64px 0 40px; text-align: center; }
-.start h1 { font: 900 clamp(48px, 8vw, 104px)/.92 Barlow; text-transform: uppercase; letter-spacing: .005em; margin: 18px 0 14px; }
-.start h1 span { color: var(--lime); }
-.start p { color: var(--muted); font-size: 20px; margin: 0 auto 30px; max-width: 560px; }
-.knoepfe { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-.knopf { font: 800 18px Barlow; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; padding: 13px 24px;
+/* Hero */
+.hero { padding: 64px 0 40px; text-align: center; }
+.hero h1 { font: 900 clamp(48px, 8vw, 104px)/.92 Barlow; text-transform: uppercase; letter-spacing: .005em; margin: 18px 0 14px; }
+.hero h1 span { color: var(--lime); }
+.hero p { color: var(--muted); font-size: 20px; margin: 0 auto 30px; max-width: 560px; }
+.buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.button { font: 800 18px Barlow; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; padding: 13px 24px;
   border-radius: 10px; background: var(--row); border: 1px solid var(--line); }
-.knopf.haupt { background: var(--lime); color: var(--ink); border-color: var(--lime); box-shadow: 0 0 30px rgba(212,245,60,.25); }
-.buehne { position: relative; max-width: 940px; margin: 56px auto 0; }
+.button.primary { background: var(--lime); color: var(--ink); border-color: var(--lime); box-shadow: 0 0 30px rgba(212,245,60,.25); }
+.stage { position: relative; max-width: 940px; margin: 56px auto 0; }
 .tablet { background: #050607; border-radius: 34px; padding: 18px; box-shadow: 0 0 0 2px #2a2f35, 0 40px 100px rgba(0,0,0,.7); }
 .tablet iframe { display: block; width: 100%; aspect-ratio: 5 / 3; border: 0; border-radius: 18px; pointer-events: none; }
-.buehne .uhr { position: absolute; right: -40px; bottom: -50px; width: 210px; filter: drop-shadow(0 24px 40px rgba(0,0,0,.7)); }
-.buehne .unter { margin-top: 26px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.stage .watch { position: absolute; right: -40px; bottom: -50px; width: 210px; filter: drop-shadow(0 24px 40px rgba(0,0,0,.7)); }
+.stage .stage-chips { margin-top: 26px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
 
-/* Abschnitte */
+/* Sections */
 section { padding: 96px 0 40px; }
-.kopfzeile { display: flex; align-items: baseline; gap: 16px; margin-bottom: 26px; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
-.kopfzeile h2 { font: 900 clamp(34px, 4.4vw, 52px)/1 Barlow; text-transform: uppercase; margin: 0; }
-.kopfzeile .label { margin-left: auto; }
+.section-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 26px; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+.section-head h2 { font: 900 clamp(34px, 4.4vw, 52px)/1 Barlow; text-transform: uppercase; margin: 0; }
+.section-head .label { margin-left: auto; }
 
-/* Ablauf als Reihen der Anzeigetafel */
-.reihe { display: grid; grid-template-columns: 96px 1fr auto; align-items: center; gap: 22px; background: var(--row);
+/* How it works, as rows of the scoreboard */
+.row { display: grid; grid-template-columns: 96px 1fr auto; align-items: center; gap: 22px; background: var(--row);
   border-radius: 14px; padding: 14px 22px 14px 14px; margin-bottom: 12px; }
-.reihe .zahl { height: 84px; border-radius: 10px; background: var(--lime); color: var(--ink); display: grid; place-items: center;
+.row .number { height: 84px; border-radius: 10px; background: var(--lime); color: var(--ink); display: grid; place-items: center;
   font: 900 60px/1 Barlow; box-shadow: 0 0 24px rgba(212,245,60,.2); }
-.reihe h3 { font: 900 30px/1.05 Barlow; text-transform: uppercase; margin: 0 0 4px; }
-.reihe p { margin: 0; color: var(--muted); }
-.reihe .chip { justify-self: end; }
+.row h3 { font: 900 30px/1.05 Barlow; text-transform: uppercase; margin: 0 0 4px; }
+.row p { margin: 0; color: var(--muted); }
+.row .chip { justify-self: end; }
 
-/* Zwei Apps in den Teamfarben */
+/* The two apps in the team colours */
 .apps { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .app { background: var(--row); border-radius: 16px; padding: 26px 26px 26px 34px; position: relative; display: flex; flex-direction: column; }
-.app::before { content: ""; position: absolute; left: 14px; top: 26px; bottom: 26px; width: 6px; border-radius: 3px; background: var(--farbe); }
+.app::before { content: ""; position: absolute; left: 14px; top: 26px; bottom: 26px; width: 6px; border-radius: 3px; background: var(--color); }
 .app h3 { font: 900 40px/1 Barlow; text-transform: uppercase; margin: 6px 0 4px; }
-.app .fuer { color: var(--muted); font-size: 15px; margin: 0 0 20px; }
-.app .bild { background: var(--tile); border-radius: 12px; height: 230px; display: flex; align-items: center; justify-content: center;
+.app .devices { color: var(--muted); font-size: 15px; margin: 0 0 20px; }
+.app .media { background: var(--tile); border-radius: 12px; height: 230px; display: flex; align-items: center; justify-content: center;
   gap: 12px; padding: 16px; margin-bottom: 22px; }
-.app .bild img { max-height: 100%; max-width: 48%; }
-.app .bild.panel { padding: 0; background: none; }
-.app .bild iframe { width: 100%; aspect-ratio: 5/3; border: 0; border-radius: 8px; pointer-events: none; }
+.app .media img { max-height: 100%; max-width: 48%; }
+.app .media.panel { padding: 0; background: none; }
+.app .media iframe { width: 100%; aspect-ratio: 5/3; border: 0; border-radius: 8px; pointer-events: none; }
 .app ul { list-style: none; margin: 0 0 24px; padding: 0; }
 .app li { display: grid; grid-template-columns: 14px 1fr; gap: 12px; padding: 6px 0; color: #c9cfd4; }
-.app li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--farbe); margin-top: 9px; }
+.app li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--color); margin-top: 9px; }
 .app li b { color: var(--white); }
-.app .knoepfe { justify-content: flex-start; margin-top: auto; }
+.app .buttons { justify-content: flex-start; margin-top: auto; }
 
-/* Hilfe als Kacheln wie SATZ / Zeit */
-.hilfe { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.hilfe a { background: var(--row); border-radius: 12px; padding: 18px 20px; text-decoration: none; border: 1px solid transparent; }
-.hilfe a:hover { border-color: var(--lime); }
-.hilfe .label { display: block; margin-bottom: 8px; color: var(--lime); }
-.hilfe h3 { font: 900 26px/1.05 Barlow; text-transform: uppercase; margin: 0 0 6px; }
-.hilfe p { margin: 0; color: var(--muted); font-size: 15px; }
+/* Help, as tiles like the SET / time chips */
+.help { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.help a { background: var(--row); border-radius: 12px; padding: 18px 20px; text-decoration: none; border: 1px solid transparent; }
+.help a:hover { border-color: var(--lime); }
+.help .label { display: block; margin-bottom: 8px; color: var(--lime); }
+.help h3 { font: 900 26px/1.05 Barlow; text-transform: uppercase; margin: 0 0 6px; }
+.help p { margin: 0; color: var(--muted); font-size: 15px; }
 
-.offen { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
-.offen p { color: #c9cfd4; margin: 0; font-size: 19px; }
+.open-source { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.open-source p { color: #c9cfd4; margin: 0; font-size: 19px; }
 .repo { display: flex; justify-content: space-between; align-items: center; background: var(--row); border-radius: 10px; padding: 14px 18px;
   margin-bottom: 8px; text-decoration: none; font: 800 20px Barlow; letter-spacing: .06em; text-transform: uppercase; }
 .repo span { font: 500 14px Ubuntu; letter-spacing: 0; text-transform: none; color: var(--muted); }
@@ -105,14 +105,14 @@ footer .wrap { display: flex; gap: 20px; align-items: center; justify-content: s
 
 @media (max-width: 860px) {
   header nav { display: none; }
-  .apps, .offen { grid-template-columns: 1fr; }
-  .hilfe { grid-template-columns: 1fr 1fr; }
-  .reihe { grid-template-columns: 64px 1fr; }
-  .reihe .zahl { height: 64px; font-size: 44px; }
-  .reihe .chip { display: none; }
-  .buehne .uhr { width: 120px; right: -8px; bottom: -40px; }
-  .buehne .unter { display: none; }
-  .buehne { margin-bottom: 30px; }
+  .apps, .open-source { grid-template-columns: 1fr; }
+  .help { grid-template-columns: 1fr 1fr; }
+  .row { grid-template-columns: 64px 1fr; }
+  .row .number { height: 64px; font-size: 44px; }
+  .row .chip { display: none; }
+  .stage .watch { width: 120px; right: -8px; bottom: -40px; }
+  .stage .stage-chips { display: none; }
+  .stage { margin-bottom: 30px; }
   .tablet { padding: 8px; border-radius: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
@@ -122,75 +122,75 @@ footer .wrap { display: flex; gap: 20px; align-items: center; justify-content: s
 
 <header>
   <div class="wrap">
-    <a class="wort" href="#"><img src="bilder/logo.svg" alt="">Padel <b>Punto</b></a>
-    <nav><a href="#ablauf">How it works</a><a href="#apps">Get it</a><a href="#hilfe">Help</a><a href="#code">Open source</a></nav>
+    <a class="wordmark" href="#"><img src="images/logo.svg" alt="">Padel <b>Punto</b></a>
+    <nav><a href="#how">How it works</a><a href="#apps">Get it</a><a href="#help">Help</a><a href="#code">Open source</a></nav>
   </div>
 </header>
 
-<div class="start">
+<div class="hero">
   <div class="wrap">
     <span class="live">Live at the court</span>
     <h1>No more “wait,<br><span>what’s the score?”</span></h1>
     <p>Count on your watch, see it big at the court.</p>
-    <div class="knoepfe">
-      <a class="knopf haupt" href="#apps">Get Padel Punto</a>
-      <a class="knopf" href="#ablauf">How it works</a>
+    <div class="buttons">
+      <a class="button primary" href="#apps">Get Padel Punto</a>
+      <a class="button" href="#how">How it works</a>
     </div>
-    <div class="buehne">
+    <div class="stage">
       <div class="tablet"><iframe src="panel/arena.html?demo&amp;lang=en" title="Padel Punto Panel, live demo" loading="lazy" tabindex="-1"></iframe></div>
-      <img class="uhr" src="bilder/match.png" alt="Padel Punto on the watch">
-      <div class="unter"><span class="chip">One tap per point</span><span class="chip">No phone</span><span class="chip">No internet</span><span class="chip">Free</span></div>
+      <img class="watch" src="images/match.png" alt="Padel Punto on the watch">
+      <div class="stage-chips"><span class="chip">One tap per point</span><span class="chip">No phone</span><span class="chip">No internet</span><span class="chip">Free</span></div>
     </div>
   </div>
 </div>
 
-<section id="ablauf">
+<section id="how">
   <div class="wrap">
-    <div class="kopfzeile"><h2>How it works</h2><span class="label">3 steps</span></div>
-    <div class="reihe"><div class="zahl">1</div><div><h3>Tap your side</h3><p>One tap per point on big team cards, readable in bright sun.</p></div><span class="chip">Watch</span></div>
-    <div class="reihe"><div class="zahl">2</div><div><h3>Hear the score</h3><p>The watch calls it out loud after every point, offline.</p></div><span class="chip">Watch</span></div>
-    <div class="reihe"><div class="zahl">3</div><div><h3>Everyone sees it</h3><p>Over Bluetooth to a tablet at the court, big and live. No phone, no internet.</p></div><span class="chip">Tablet</span></div>
+    <div class="section-head"><h2>How it works</h2><span class="label">3 steps</span></div>
+    <div class="row"><div class="number">1</div><div><h3>Tap your side</h3><p>One tap per point on big team cards, readable in bright sun.</p></div><span class="chip">Watch</span></div>
+    <div class="row"><div class="number">2</div><div><h3>Hear the score</h3><p>The watch calls it out loud after every point, offline.</p></div><span class="chip">Watch</span></div>
+    <div class="row"><div class="number">3</div><div><h3>Everyone sees it</h3><p>Over Bluetooth to a tablet at the court, big and live. No phone, no internet.</p></div><span class="chip">Tablet</span></div>
   </div>
 </section>
 
 <section id="apps">
   <div class="wrap">
-    <div class="kopfzeile"><h2>Get it</h2><span class="label">Both free</span></div>
+    <div class="section-head"><h2>Get it</h2><span class="label">Both free</span></div>
     <div class="apps">
-      <article class="app" style="--farbe: var(--gruen)">
+      <article class="app" style="--color: var(--green)">
         <span class="label">For your watch</span>
         <h3>Padel Punto</h3>
-        <p class="fuer">Amazfit Bip 6 · Active 2 (Square) · Bip Max</p>
-        <div class="bild"><img src="bilder/match.png" alt="Match screen"><img src="bilder/serve-spin.webp" alt="Who serves first?"></div>
+        <p class="devices">Amazfit Bip 6 · Active 2 (Square) · Bip Max</p>
+        <div class="media"><img src="images/match.png" alt="Match screen"><img src="images/serve-spin.webp" alt="Who serves first?"></div>
         <ul>
           <li><span><b>One tap per point</b> on big team cards</span></li>
           <li><span><b>The score out loud</b> after every point</span></li>
           <li><span><b>Your rules:</b> Advantage, Golden Point or Star Point</span></li>
           <li><span><b>On its own:</b> no phone, no account</span></li>
         </ul>
-        <div class="knoepfe"><a class="knopf haupt" href="https://github.com/PadelPunto/watch-zepp#-get-it-on-your-watch">Zepp App Store</a></div>
+        <div class="buttons"><a class="button primary" href="https://github.com/PadelPunto/watch-zepp#-get-it-on-your-watch">Zepp App Store</a></div>
       </article>
-      <article class="app" style="--farbe: var(--blau)">
+      <article class="app" style="--color: var(--blue)">
         <span class="label">For the tablet</span>
         <h3>Padel Punto Panel</h3>
-        <p class="fuer">Android 8 or newer · with Padel Punto 2.0.0 on the watch</p>
-        <div class="bild panel"><iframe src="panel/court.html?demo&amp;lang=en" title="Panel, Court design" loading="lazy" tabindex="-1"></iframe></div>
+        <p class="devices">Android 8 or newer · with Padel Punto 2.0.0 on the watch</p>
+        <div class="media panel"><iframe src="panel/court.html?demo&amp;lang=en" title="Panel, Court design" loading="lazy" tabindex="-1"></iframe></div>
         <ul>
           <li><span><b>Everyone sees the score,</b> big and live</span></li>
           <li><span><b>Two designs:</b> Arena and Court</span></li>
           <li><span><b>Pair once,</b> then it connects by itself</span></li>
           <li><span><b>The watch stays the boss</b></span></li>
         </ul>
-        <div class="knoepfe"><a class="knopf haupt" href="https://github.com/PadelPunto/app-android/releases/latest">Download for Android</a></div>
+        <div class="buttons"><a class="button primary" href="https://github.com/PadelPunto/app-android/releases/latest">Download for Android</a></div>
       </article>
     </div>
   </div>
 </section>
 
-<section id="hilfe">
+<section id="help">
   <div class="wrap">
-    <div class="kopfzeile"><h2>Help</h2><span class="label">Guides</span></div>
-    <div class="hilfe">
+    <div class="section-head"><h2>Help</h2><span class="label">Guides</span></div>
+    <div class="help">
       <a href="#"><span class="label">Start</span><h3>First steps</h3><p>Install the app, play your first match.</p></a>
       <a href="#"><span class="label">Rules</span><h3>Scoring</h3><p>Advantage, Golden Point, Star Point, tiebreaks.</p></a>
       <a href="#"><span class="label">Tablet</span><h3>Set up Panel</h3><p>Install it and pair it with your watch.</p></a>
@@ -201,8 +201,8 @@ footer .wrap { display: flex; gap: 20px; align-items: center; justify-content: s
 
 <section id="code">
   <div class="wrap">
-    <div class="kopfzeile"><h2>Open source</h2><span class="label">GPL-3.0</span></div>
-    <div class="offen">
+    <div class="section-head"><h2>Open source</h2><span class="label">GPL-3.0</span></div>
+    <div class="open-source">
       <p>No ads, no account, no tracking. All the code is on GitHub. Every device speaks the same Bluetooth protocol, so more watches can follow.</p>
       <div>
         <a class="repo" href="https://github.com/PadelPunto/watch-zepp">watch-zepp <span>the watch app</span></a>
@@ -215,7 +215,7 @@ footer .wrap { display: flex; gap: 20px; align-items: center; justify-content: s
 
 <footer>
   <div class="wrap">
-    <a class="wort" href="#"><img src="bilder/logo.svg" alt="">Padel <b>Punto</b></a>
+    <a class="wordmark" href="#"><img src="images/logo.svg" alt="">Padel <b>Punto</b></a>
     <span>Questions? <a href="mailto:padel.punto.app@gmail.com">padel.punto.app@gmail.com</a></span>
     <span>Made by PP-Team</span>
   </div>

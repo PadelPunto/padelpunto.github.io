@@ -1,0 +1,240 @@
+/* Padel Punto website. Speaks the language of the Panel: narrow capitals (Barlow), dark rows,
+   lime only for "live" and points, team colours for the two apps (green = watch, blue = tablet). */
+@font-face { font-family: Barlow; font-weight: 600; src: url(../fonts/BarlowCondensed-SemiBold.ttf); }
+@font-face { font-family: Barlow; font-weight: 800; src: url(../fonts/BarlowCondensed-ExtraBold.ttf); }
+@font-face { font-family: Barlow; font-weight: 900; src: url(../fonts/BarlowCondensed-Black.ttf); }
+@font-face { font-family: Barlow; font-weight: 800; font-style: italic; src: url(../fonts/BarlowCondensed-ExtraBoldItalic.ttf); }
+@font-face { font-family: Barlow; font-weight: 900; font-style: italic; src: url(../fonts/BarlowCondensed-BlackItalic.ttf); }
+@font-face { font-family: Ubuntu; font-weight: 500; src: url(../fonts/Ubuntu-Medium.ttf); }
+@font-face { font-family: Ubuntu; font-weight: 700; src: url(../fonts/Ubuntu-Bold.ttf); }
+:root { --lime: #d4f53c; --ink: #0b0d0f; --row: #1b1f23; --tile: #101316; --muted: #8b939b; --white: #f2f4f5;
+  --green: #5ee08a; --blue: #6aa8ff; --line: rgba(255,255,255,.07); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ink); color: var(--white); font: 500 17px/1.6 Ubuntu, system-ui, sans-serif; }
+a { color: inherit; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.wordmark { font: 700 21px Ubuntu; text-decoration: none; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.wordmark b { color: var(--lime); }
+.wordmark img { width: 36px; }
+.label { font: 600 14px Barlow; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); }
+.live { display: inline-flex; align-items: center; gap: 7px; background: var(--lime); color: var(--ink);
+  font: 800 15px Barlow; letter-spacing: .12em; text-transform: uppercase; padding: 3px 10px; border-radius: 6px; }
+.live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #e0412f; animation: blink 1.6s infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+.chip { font: 800 15px Barlow; letter-spacing: .1em; background: var(--row); color: var(--muted); padding: 4px 12px; border-radius: 6px; }
+
+/* Header, like the header row of the Panel */
+header { border-bottom: 1px solid var(--line); }
+header .wrap { display: flex; align-items: center; gap: 14px; height: 72px; }
+header nav { margin-left: auto; display: flex; gap: 8px; }
+header nav a { text-decoration: none; font: 800 15px Barlow; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+  padding: 6px 12px; border-radius: 6px; }
+header nav a:hover { background: var(--row); color: var(--white); }
+
+/* Look: old sports-shoe ads. Italic capitals, slanted shapes, a diagonal lime band with speed lines,
+   huge outlined words in the back. Slanted shapes are skewed pseudo elements or SVG, never skewed text,
+   and nothing uses a skewed gradient (those render with jagged edges). */
+body { overflow-x: clip; }
+h1, h2, h3, .button, .tag { font-style: italic; }
+.tag { display: inline-block; position: relative; isolation: isolate; padding: 3px 12px; color: var(--ink);
+  font: italic 900 14px Barlow; letter-spacing: .14em; text-transform: uppercase; }
+.tag::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color, var(--lime)); transform: skewX(-14deg); border-radius: 2px; }
+.tag.dim { color: var(--muted); }
+.tag.dim::before { background: var(--row); }
+
+/* Hero */
+.hero { padding: 64px 0 40px; text-align: center; overflow: hidden; }
+.hero h1 { font: italic 900 clamp(52px, 8.6vw, 112px)/.9 Barlow; text-transform: uppercase; letter-spacing: .005em; margin: 18px 0 14px; }
+.hero h1 span { color: var(--lime); }
+.hero p { color: var(--muted); font-size: 20px; margin: 0 auto 30px; max-width: 560px; }
+.buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.button { position: relative; isolation: isolate; font: italic 900 19px Barlow; letter-spacing: .08em; text-transform: uppercase;
+  text-decoration: none; padding: 13px 28px; color: var(--white); }
+.button::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--row); border: 1px solid var(--line);
+  border-radius: 4px; transform: skewX(-14deg); transition: transform .15s; }
+.button.primary { color: var(--ink); }
+.button.primary::before { background: var(--lime); border-color: var(--lime); box-shadow: 0 0 30px rgba(212,245,60,.25); }
+.button:hover::before { transform: skewX(-14deg) translateX(4px); }
+
+/* Stage: watch and tablet side by side with equal height and weight, linked by Bluetooth.
+   Column ratio 0.575 : 1 makes the watch picture as tall as the tablet frame. */
+.stage { position: relative; isolation: isolate; max-width: 1000px; margin: 40px auto 0; padding-top: 70px; }
+.backdrop { position: absolute; left: 50%; top: 0; transform: translateX(-50%); z-index: -2; white-space: nowrap; pointer-events: none;
+  font: italic 900 clamp(120px, 26vw, 330px)/.8 Barlow; text-transform: uppercase; letter-spacing: -.01em;
+  color: transparent; -webkit-text-stroke: 2px rgba(255,255,255,.07); }
+.duo, .captions { display: grid; grid-template-columns: .575fr 90px 1fr; align-items: center; }
+.duo { position: relative; }
+/* The band is one SVG, scaled with the height of the stage (meet), so its angle never changes. */
+.band { position: absolute; left: 50%; top: 50%; width: 600vw; height: 150%; transform: translate(-50%, -50%); z-index: -1;
+  overflow: visible; pointer-events: none; }
+.stage .watch { display: block; width: 100%; transform: rotate(-6deg); filter: drop-shadow(0 30px 40px rgba(0,0,0,.65)); }
+.duo .tablet { transform: rotate(2deg); }
+.link { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--ink); }
+.link i { width: 100%; height: 6px; background: radial-gradient(circle, var(--ink) 2.5px, transparent 3px) 0 0 / 12px 6px repeat-x; }
+.link span { font: italic 900 15px Barlow; letter-spacing: .12em; text-transform: uppercase; }
+.captions { margin-top: 34px; align-items: start; }
+.caption { text-align: center; }
+.caption .tag { margin-bottom: 10px; }
+.caption b { display: block; font: italic 900 46px/.95 Barlow; text-transform: uppercase; }
+
+.tablet { background: #050607; border-radius: 34px; padding: 18px; box-shadow: 0 0 0 2px #2a2f35, 0 40px 100px rgba(0,0,0,.7); }
+.tablet .demo { border-radius: 18px; clip-path: inset(0 round 18px); }
+/* Live demo: the Panel runs at real tablet size (1280 × 768) and is scaled down as a whole,
+   so nothing gets cut off in small frames (see the script at the end). */
+.demo { position: relative; width: 100%; aspect-ratio: 5 / 3; overflow: hidden; background: #0b0d0f; }
+.demo iframe { position: absolute; left: 0; top: 0; width: 1280px; height: 768px; border: 0; background: #0b0d0f; color-scheme: dark; transform-origin: 0 0; pointer-events: none; }
+
+/* Key facts, quiet chips under the stage */
+.stage-chips { margin-top: 34px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+
+/* Sections: numbered italic heads, a huge outlined word in the back */
+section { position: relative; padding: 110px 0 40px; }
+section::before { content: attr(data-word); position: absolute; right: 0; top: 40px; z-index: -1; pointer-events: none;
+  font: italic 900 clamp(110px, 18vw, 250px)/.8 Barlow; text-transform: uppercase; color: transparent;
+  -webkit-text-stroke: 2px rgba(255,255,255,.05); white-space: nowrap; }
+.section-head { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 30px; }
+.section-head .num { font: italic 900 22px/1 Barlow; color: var(--lime); margin-bottom: 6px; }
+.section-head h2 { font: italic 900 clamp(44px, 6vw, 76px)/.9 Barlow; text-transform: uppercase; margin: 0; }
+.section-head .tag { margin-left: auto; margin-bottom: 8px; }
+
+/* How it works, as rows of the scoreboard */
+.row { display: grid; grid-template-columns: 110px 1fr auto; align-items: center; gap: 24px; background: var(--row);
+  border-radius: 14px; padding: 14px 24px 14px 20px; margin-bottom: 12px; }
+.row .number { position: relative; isolation: isolate; height: 84px; display: grid; place-items: center; color: var(--ink);
+  font: italic 900 64px/1 Barlow; }
+.row .number::before { content: ""; position: absolute; inset: 0 6px; z-index: -1; background: var(--lime); border-radius: 6px;
+  transform: skewX(-14deg); box-shadow: 0 0 24px rgba(212,245,60,.2); }
+.row h3 { font: italic 900 34px/1 Barlow; text-transform: uppercase; margin: 0 0 6px; }
+.row p { margin: 0; color: var(--muted); }
+
+/* The two apps in the team colours, speed lines in the corner (inline SVG mask: works from file:// too) */
+.apps { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.app { background: var(--row); border-radius: 16px; padding: 30px; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+.app::before { content: ""; position: absolute; right: 0; top: 0; width: 210px; height: 120px; background: var(--color); opacity: .55;
+  -webkit-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 120'><g fill='%23000'><polygon points='70,0 110,0 30,120 -10,120' opacity='.9'/><polygon points='130,0 150,0 70,120 50,120' opacity='.7'/><polygon points='175,0 186,0 106,120 95,120' opacity='.5'/><polygon points='205,0 212,0 132,120 125,120' opacity='.35'/></g></svg>") right top / contain no-repeat; mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 120'><g fill='%23000'><polygon points='70,0 110,0 30,120 -10,120' opacity='.9'/><polygon points='130,0 150,0 70,120 50,120' opacity='.7'/><polygon points='175,0 186,0 106,120 95,120' opacity='.5'/><polygon points='205,0 212,0 132,120 125,120' opacity='.35'/></g></svg>") right top / contain no-repeat; }
+.app > * { position: relative; z-index: 1; }
+.app .tag { align-self: flex-start; }
+.app h3 { font: italic 900 52px/.92 Barlow; text-transform: uppercase; margin: 16px 0 6px; }
+.app .devices { color: var(--muted); font-size: 15px; margin: 0 0 22px; }
+.app .media { background: var(--tile); border-radius: 12px; aspect-ratio: 5 / 3; display: flex; align-items: center; justify-content: center;
+  gap: 12px; padding: 16px; margin-bottom: 22px; }
+.app .media img { max-height: 100%; max-width: 48%; }
+.app .media.panel { padding: 0; background: none; }
+.app .media .demo { border-radius: 10px; clip-path: inset(0 round 10px); }
+.app ul { list-style: none; margin: 0 0 28px; padding: 0; }
+.app li { display: grid; grid-template-columns: 16px 1fr; gap: 12px; padding: 6px 0; color: #c9cfd4; }
+.app li::before { content: ""; width: 9px; height: 12px; border-radius: 1px; background: var(--color); margin-top: 7px; transform: skewX(-14deg); }
+.app li b { color: var(--white); }
+.app .buttons { justify-content: flex-start; margin-top: auto; padding-left: 6px; }
+
+/* Help: tiles with a big outlined number */
+.help { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; counter-reset: help; }
+.help a { position: relative; overflow: hidden; background: var(--row); border-radius: 12px; padding: 20px 20px 22px; text-decoration: none;
+  border: 1px solid transparent; counter-increment: help; transition: border-color .15s; }
+.help a::after { content: "0" counter(help); position: absolute; right: -6px; bottom: -18px; font: italic 900 110px/1 Barlow;
+  color: transparent; -webkit-text-stroke: 2px rgba(255,255,255,.06); transition: -webkit-text-stroke-color .15s; }
+.help a:hover { border-color: var(--lime); }
+.help a:hover::after { -webkit-text-stroke-color: rgba(212,245,60,.35); }
+.help .tag { margin-bottom: 14px; }
+.help h3 { font: italic 900 30px/1 Barlow; text-transform: uppercase; margin: 0 0 8px; }
+.help p { position: relative; margin: 0; color: var(--muted); font-size: 15px; }
+
+.open-source { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.open-source p { color: #c9cfd4; margin: 0; font-size: 19px; }
+.open-source p b { display: block; font: italic 900 40px/.95 Barlow; text-transform: uppercase; color: var(--white); margin-bottom: 14px; }
+.repo { display: flex; justify-content: space-between; align-items: center; background: var(--row); border-radius: 10px; padding: 14px 18px;
+  margin-bottom: 8px; text-decoration: none; font: italic 900 22px Barlow; letter-spacing: .04em; text-transform: uppercase; transition: color .15s; }
+.repo span { font: 500 14px Ubuntu; letter-spacing: 0; text-transform: none; color: var(--muted); }
+.repo span::after { content: " →"; color: var(--lime); }
+.repo:hover { color: var(--lime); }
+
+/* Footer: the name, huge and outlined */
+footer { margin-top: 90px; overflow: hidden; color: var(--muted); font-size: 15px; }
+.signoff { font: italic 900 clamp(64px, 15.5vw, 220px)/.8 Barlow; text-transform: uppercase; text-align: center; white-space: nowrap;
+  color: transparent; -webkit-text-stroke: 2px rgba(212,245,60,.35); margin-bottom: -.06em; }
+footer .bar { border-top: 1px solid var(--line); background: var(--ink); position: relative; padding: 30px 0 46px; }
+footer .wrap { display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+
+@media (max-width: 860px) {
+  header nav { display: none; }
+  .apps, .open-source { grid-template-columns: 1fr; }
+  .help { grid-template-columns: 1fr 1fr; }
+  .row { grid-template-columns: 70px 1fr; gap: 16px; }
+  .row .number { height: 64px; font-size: 46px; }
+  .row .tag { display: none; }
+  .row h3 { font-size: 27px; }
+  .stage { padding-top: 40px; margin-top: 24px; }
+  .duo, .captions { grid-template-columns: .62fr 26px 1fr; }
+  .link span { display: none; }
+  .captions { margin-top: 18px; }
+  .caption .tag { font-size: 10px; letter-spacing: .1em; padding: 2px 7px; }
+  .caption b { font-size: 24px; }
+  .caption .who { display: none; }
+  .tablet { padding: 8px; border-radius: 18px; }
+  .stage-chips { display: none; }
+  section { padding-top: 84px; }
+  section::before { top: 30px; }
+  .app h3 { font-size: 42px; }
+  .app::before { width: 150px; height: 86px; }
+  .help h3 { font-size: 25px; }
+  .section-head .tag { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Guides (help/*.html): a short hero, numbered steps as scoreboard rows with a picture, Q&A cards */
+.guide-hero { padding: 70px 0 10px; }
+.guide-hero .back { display: inline-block; margin-bottom: 26px; color: var(--muted); text-decoration: none; font: italic 900 16px Barlow;
+  letter-spacing: .1em; text-transform: uppercase; }
+.guide-hero .back:hover { color: var(--lime); }
+.guide-hero h1 { font: italic 900 clamp(56px, 9vw, 120px)/.88 Barlow; text-transform: uppercase; margin: 16px 0 18px; }
+.guide-hero h1 span { color: var(--lime); }
+.guide-hero p { color: #c9cfd4; font-size: 20px; max-width: 680px; margin: 0; }
+.guide { padding-top: 56px; }
+.step { display: grid; grid-template-columns: 110px 1fr 300px; gap: 28px; align-items: start; background: var(--row);
+  border-radius: 16px; padding: 22px 28px 22px 20px; margin-bottom: 14px; }
+.step .number { position: relative; isolation: isolate; height: 84px; display: grid; place-items: center; color: var(--ink);
+  font: italic 900 64px/1 Barlow; align-self: start; }
+.step .number::before { content: ""; position: absolute; inset: 0 6px; z-index: -1; background: var(--lime); border-radius: 6px;
+  transform: skewX(-14deg); box-shadow: 0 0 24px rgba(212,245,60,.2); }
+.step h2 { font: italic 900 36px/1 Barlow; text-transform: uppercase; margin: 4px 0 10px; }
+.step p, .step li { color: #c9cfd4; margin: 0 0 8px; }
+.step ul, .step ol { margin: 0 0 8px; padding-left: 20px; }
+.step b, .qa b { color: var(--white); }
+.step a, .qa a, .note a { color: var(--lime); }
+.step figure { margin: 0; justify-self: center; align-self: center; }
+.step figure img { display: block; max-width: 100%; max-height: 260px; filter: drop-shadow(0 16px 26px rgba(0,0,0,.6)); }
+.step figure.wide img { max-height: 200px; }
+.step:not(:has(figure)) { grid-template-columns: 110px 1fr; }
+kbd { font: 700 15px Ubuntu; background: var(--tile); border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; color: var(--white); }
+.rules { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 16px; }
+.rules th { font: italic 900 15px Barlow; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 6px 12px 6px 0; }
+.rules td { padding: 9px 12px 9px 0; border-top: 1px solid var(--line); color: #c9cfd4; vertical-align: top; }
+.rules td:first-child { color: var(--white); font-weight: 700; white-space: nowrap; }
+.note { border-left: 4px solid var(--lime); background: var(--tile); border-radius: 0 10px 10px 0; padding: 14px 18px; color: #c9cfd4; margin: 10px 0 4px; }
+.qa { background: var(--row); border-radius: 14px; margin-bottom: 10px; }
+.qa summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 20px; align-items: center;
+  padding: 18px 22px; font: italic 900 25px/1.1 Barlow; text-transform: uppercase; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::after { content: "+"; color: var(--lime); font-size: 34px; line-height: .6; transition: transform .15s; }
+.qa[open] summary::after { transform: rotate(45deg); }
+.qa > div { padding: 0 22px 18px; color: #c9cfd4; }
+.qa > div p { margin: 0 0 8px; }
+.qa-group { font: italic 900 15px Barlow; letter-spacing: .16em; text-transform: uppercase; color: var(--lime); margin: 34px 0 12px; }
+.next { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 50px; }
+.next a { background: var(--row); border-radius: 12px; padding: 18px 22px; text-decoration: none; border: 1px solid transparent; }
+.next a:hover { border-color: var(--lime); }
+.next a.later { text-align: right; }
+.next .label { display: block; margin-bottom: 4px; }
+.next b { font: italic 900 28px/1 Barlow; text-transform: uppercase; }
+.help a.current { border-color: var(--lime); }
+@media (max-width: 860px) {
+  .step { grid-template-columns: 64px 1fr; gap: 16px; padding: 18px 18px 18px 12px; }
+  .step:not(:has(figure)) { grid-template-columns: 64px 1fr; }
+  .step .number { height: 60px; font-size: 44px; }
+  .step h2 { font-size: 28px; }
+  .step figure { grid-column: 1 / -1; }
+  .rules td:first-child { white-space: normal; }
+  .qa summary { font-size: 21px; }
+  .next { grid-template-columns: 1fr; }
+  .next a.later { text-align: left; }
+}

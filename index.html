@@ -12,6 +12,8 @@
 @font-face { font-family: Barlow; font-weight: 600; src: url(fonts/BarlowCondensed-SemiBold.ttf); }
 @font-face { font-family: Barlow; font-weight: 800; src: url(fonts/BarlowCondensed-ExtraBold.ttf); }
 @font-face { font-family: Barlow; font-weight: 900; src: url(fonts/BarlowCondensed-Black.ttf); }
+@font-face { font-family: Barlow; font-weight: 800; font-style: italic; src: url(fonts/BarlowCondensed-ExtraBoldItalic.ttf); }
+@font-face { font-family: Barlow; font-weight: 900; font-style: italic; src: url(fonts/BarlowCondensed-BlackItalic.ttf); }
 @font-face { font-family: Ubuntu; font-weight: 500; src: url(fonts/Ubuntu-Medium.ttf); }
 @font-face { font-family: Ubuntu; font-weight: 700; src: url(fonts/Ubuntu-Bold.ttf); }
 :root { --lime: #d4f53c; --ink: #0b0d0f; --row: #1b1f23; --tile: #101316; --muted: #8b939b; --white: #f2f4f5;
@@ -39,24 +41,41 @@ header nav a { text-decoration: none; font: 800 15px Barlow; letter-spacing: .12
 header nav a:hover { background: var(--row); color: var(--white); }
 
 /* Hero */
-.hero { padding: 64px 0 40px; text-align: center; }
-.hero h1 { font: 900 clamp(48px, 8vw, 104px)/.92 Barlow; text-transform: uppercase; letter-spacing: .005em; margin: 18px 0 14px; }
+.hero { padding: 64px 0 60px; text-align: center; overflow: hidden; }
+.hero h1 { font: italic 900 clamp(52px, 8.6vw, 112px)/.9 Barlow; text-transform: uppercase; letter-spacing: .005em; margin: 18px 0 14px; }
 .hero h1 span { color: var(--lime); }
 .hero p { color: var(--muted); font-size: 20px; margin: 0 auto 30px; max-width: 560px; }
 .buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 .button { font: 800 18px Barlow; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; padding: 13px 24px;
   border-radius: 10px; background: var(--row); border: 1px solid var(--line); }
 .button.primary { background: var(--lime); color: var(--ink); border-color: var(--lime); box-shadow: 0 0 30px rgba(212,245,60,.25); }
-/* Stage: watch and tablet side by side with equal height and weight, linked by Bluetooth.
-   Column ratio 0.575 : 1 makes the watch picture as tall as the tablet frame. */
-.stage { max-width: 980px; margin: 60px auto 0; display: grid; grid-template-columns: .575fr 90px 1fr; align-items: center; row-gap: 22px; }
-.device { margin: 0; }
-.device figcaption { margin-top: 20px; text-align: center; }
-.device figcaption .label { display: block; color: var(--color); margin-bottom: 4px; }
-.device figcaption b { font: 900 34px/1 Barlow; text-transform: uppercase; }
-.link { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--muted); align-self: center; margin-top: -54px; }
-.link i { width: 100%; height: 6px; background: radial-gradient(circle, var(--lime) 2.5px, transparent 3px) 0 0 / 12px 6px repeat-x; }
-.link span { font: 600 13px Barlow; letter-spacing: .2em; text-transform: uppercase; }
+/* Stage, in the spirit of old sports-shoe ads: a diagonal lime band with speed lines runs behind
+   watch and tablet, a huge outlined word sits in the back, both devices are tilted a little.
+   Watch and tablet keep equal height and weight; the column ratio 0.575 : 1 makes the watch
+   picture as tall as the tablet frame. */
+.stage { position: relative; isolation: isolate; max-width: 1000px; margin: 40px auto 0; padding-top: 70px; }
+.backdrop { position: absolute; left: 50%; top: 0; transform: translateX(-50%); z-index: -2; white-space: nowrap; pointer-events: none;
+  font: italic 900 clamp(120px, 26vw, 330px)/.8 Barlow; text-transform: uppercase; letter-spacing: -.01em;
+  color: transparent; -webkit-text-stroke: 2px rgba(255,255,255,.07); }
+.devices, .captions { display: grid; grid-template-columns: .575fr 90px 1fr; align-items: center; }
+.devices { position: relative; }
+.devices::before { content: ""; position: absolute; left: -60vw; right: -60vw; top: 50%; height: 44%; z-index: -1;
+  transform: translateY(-50%) skewY(-6deg); background: var(--lime); box-shadow: 0 0 80px rgba(212,245,60,.25); }
+.devices::after { content: ""; position: absolute; left: -60vw; right: -60vw; top: calc(28% - 70px); height: 60px; z-index: -1;
+  transform: skewY(-6deg); background: repeating-linear-gradient(to bottom, transparent 0 13px, rgba(212,245,60,.55) 13px 16px);
+  -webkit-mask-image: linear-gradient(90deg, transparent 20%, #000 60%, transparent 95%); mask-image: linear-gradient(90deg, transparent 20%, #000 60%, transparent 95%); }
+.stage .watch { display: block; width: 100%; transform: rotate(-6deg); filter: drop-shadow(0 30px 40px rgba(0,0,0,.65)); }
+.devices .tablet { transform: rotate(2deg); }
+.link { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--ink); }
+.link i { width: 100%; height: 6px; background: radial-gradient(circle, var(--ink) 2.5px, transparent 3px) 0 0 / 12px 6px repeat-x; }
+.link span { font: italic 900 15px Barlow; letter-spacing: .12em; text-transform: uppercase; }
+.captions { margin-top: 34px; align-items: start; }
+.caption { text-align: center; }
+.caption .tag { display: inline-block; background: var(--color); color: var(--ink); transform: skewX(-12deg); padding: 3px 12px; margin-bottom: 10px;
+  font: 900 14px Barlow; letter-spacing: .16em; text-transform: uppercase; }
+.caption .tag span { display: inline-block; transform: skewX(12deg); }
+.caption b { display: block; font: italic 900 46px/.95 Barlow; text-transform: uppercase; }
+.stage .stage-chips { margin-top: 30px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
 .tablet { background: #050607; border-radius: 34px; padding: 18px; box-shadow: 0 0 0 2px #2a2f35, 0 40px 100px rgba(0,0,0,.7); }
 .tablet .demo { border-radius: 18px; clip-path: inset(0 round 18px); }
 /* Live demo: the Panel runs at real tablet size (1280 × 768) and is scaled down as a whole,
@@ -123,16 +142,15 @@ footer .wrap { display: flex; gap: 20px; align-items: center; justify-content: s
   .row { grid-template-columns: 64px 1fr; }
   .row .number { height: 64px; font-size: 44px; }
   .row .chip { display: none; }
-  .stage { grid-template-columns: .62fr 26px 1fr; margin-top: 44px; }
-  .stage .stage-chips { display: none; }
-  .link { margin-top: -40px; }
+  .stage { padding-top: 40px; margin-top: 24px; }
+  .devices, .captions { grid-template-columns: .62fr 26px 1fr; }
+  .devices::after { display: none; }
   .link span { display: none; }
-  .device figcaption { margin-top: 12px; }
-  .device figcaption .label { font-size: 11px; letter-spacing: .14em; }
-  .device figcaption b { font-size: 22px; }
-  .device figcaption .who { display: none; }
-  .stage { align-items: end; }
-  .link { align-self: center; }
+  .captions { margin-top: 18px; }
+  .caption .tag { font-size: 10px; letter-spacing: .1em; padding: 2px 7px; }
+  .caption b { font-size: 24px; }
+  .caption .who { display: none; }
+  .stage .stage-chips { display: none; }
   .tablet { padding: 8px; border-radius: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
@@ -157,15 +175,17 @@ footer .wrap { display: flex; gap: 20px; align-items: center; justify-content: s
       <a class="button" href="#how">How it works</a>
     </div>
     <div class="stage">
-      <figure class="device" style="--color: var(--green)">
+      <div class="backdrop" aria-hidden="true">Punto</div>
+      <div class="devices">
         <img class="watch" src="images/match.png" alt="Padel Punto on the watch">
-        <figcaption><span class="label">Padel Punto</span><b><span class="who">The watch </span>counts.</b></figcaption>
-      </figure>
-      <div class="link" aria-hidden="true"><span>Bluetooth</span><i></i></div>
-      <figure class="device" style="--color: var(--blue)">
+        <div class="link" aria-hidden="true"><span>Bluetooth</span><i></i></div>
         <div class="tablet"><div class="demo"><iframe src="panel/arena.html?demo&amp;lang=en" title="Padel Punto Panel, live demo" loading="lazy" tabindex="-1"></iframe></div></div>
-        <figcaption><span class="label">Padel Punto Panel</span><b><span class="who">The tablet </span>shows.</b></figcaption>
-      </figure>
+      </div>
+      <div class="captions">
+        <div class="caption" style="--color: var(--green)"><span class="tag"><span>Padel Punto</span></span><b><span class="who">The watch </span>counts.</b></div>
+        <span></span>
+        <div class="caption" style="--color: var(--blue)"><span class="tag"><span>Padel Punto Panel</span></span><b><span class="who">The tablet </span>shows.</b></div>
+      </div>
       <div class="stage-chips"><span class="chip">One tap per point</span><span class="chip">No phone</span><span class="chip">No internet</span><span class="chip">Free</span></div>
     </div>
   </div>

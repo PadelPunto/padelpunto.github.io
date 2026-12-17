@@ -49,7 +49,11 @@ header nav a:hover { background: var(--row); color: var(--white); }
 .button.primary { background: var(--lime); color: var(--ink); border-color: var(--lime); box-shadow: 0 0 30px rgba(212,245,60,.25); }
 .stage { position: relative; max-width: 940px; margin: 56px auto 0; }
 .tablet { background: #050607; border-radius: 34px; padding: 18px; box-shadow: 0 0 0 2px #2a2f35, 0 40px 100px rgba(0,0,0,.7); }
-.tablet iframe { display: block; width: 100%; aspect-ratio: 5 / 3; border: 0; border-radius: 18px; pointer-events: none; }
+.tablet .demo { border-radius: 18px; clip-path: inset(0 round 18px); }
+/* Live demo: the Panel runs at real tablet size (1280 × 768) and is scaled down as a whole,
+   so nothing gets cut off in small frames (see the script at the end). */
+.demo { position: relative; width: 100%; aspect-ratio: 5 / 3; overflow: hidden; background: #0b0d0f; }
+.demo iframe { position: absolute; left: 0; top: 0; width: 1280px; height: 768px; border: 0; background: #0b0d0f; color-scheme: dark; transform-origin: 0 0; pointer-events: none; }
 .stage .watch { position: absolute; right: -40px; bottom: -50px; width: 210px; filter: drop-shadow(0 24px 40px rgba(0,0,0,.7)); }
 .stage .stage-chips { margin-top: 26px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
 
@@ -74,11 +78,11 @@ section { padding: 96px 0 40px; }
 .app::before { content: ""; position: absolute; left: 14px; top: 26px; bottom: 26px; width: 6px; border-radius: 3px; background: var(--color); }
 .app h3 { font: 900 40px/1 Barlow; text-transform: uppercase; margin: 6px 0 4px; }
 .app .devices { color: var(--muted); font-size: 15px; margin: 0 0 20px; }
-.app .media { background: var(--tile); border-radius: 12px; height: 230px; display: flex; align-items: center; justify-content: center;
+.app .media { background: var(--tile); border-radius: 12px; aspect-ratio: 5 / 3; display: flex; align-items: center; justify-content: center;
   gap: 12px; padding: 16px; margin-bottom: 22px; }
 .app .media img { max-height: 100%; max-width: 48%; }
 .app .media.panel { padding: 0; background: none; }
-.app .media iframe { width: 100%; aspect-ratio: 5/3; border: 0; border-radius: 8px; pointer-events: none; }
+.app .media .demo { border-radius: 10px; clip-path: inset(0 round 10px); }
 .app ul { list-style: none; margin: 0 0 24px; padding: 0; }
 .app li { display: grid; grid-template-columns: 14px 1fr; gap: 12px; padding: 6px 0; color: #c9cfd4; }
 .app li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--color); margin-top: 9px; }
@@ -110,9 +114,9 @@ footer .wrap { display: flex; gap: 20px; align-items: center; justify-content: s
   .row { grid-template-columns: 64px 1fr; }
   .row .number { height: 64px; font-size: 44px; }
   .row .chip { display: none; }
-  .stage .watch { width: 120px; right: -8px; bottom: -40px; }
+  .stage .watch { width: 96px; right: -6px; bottom: -62px; }
   .stage .stage-chips { display: none; }
-  .stage { margin-bottom: 30px; }
+  .stage { margin-bottom: 70px; }
   .tablet { padding: 8px; border-radius: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
@@ -137,7 +141,7 @@ footer .wrap { display: flex; gap: 20px; align-items: center; justify-content: s
       <a class="button" href="#how">How it works</a>
     </div>
     <div class="stage">
-      <div class="tablet"><iframe src="panel/arena.html?demo&amp;lang=en" title="Padel Punto Panel, live demo" loading="lazy" tabindex="-1"></iframe></div>
+      <div class="tablet"><div class="demo"><iframe src="panel/arena.html?demo&amp;lang=en" title="Padel Punto Panel, live demo" loading="lazy" tabindex="-1"></iframe></div></div>
       <img class="watch" src="images/match.png" alt="Padel Punto on the watch">
       <div class="stage-chips"><span class="chip">One tap per point</span><span class="chip">No phone</span><span class="chip">No internet</span><span class="chip">Free</span></div>
     </div>
@@ -174,7 +178,7 @@ footer .wrap { display: flex; gap: 20px; align-items: center; justify-content: s
         <span class="label">For the tablet</span>
         <h3>Padel Punto Panel</h3>
         <p class="devices">Android 8 or newer · with Padel Punto 2.0.0 on the watch</p>
-        <div class="media panel"><iframe src="panel/court.html?demo&amp;lang=en" title="Panel, Court design" loading="lazy" tabindex="-1"></iframe></div>
+        <div class="media panel"><div class="demo"><iframe src="panel/court.html?demo&amp;lang=en" title="Panel, Court design" loading="lazy" tabindex="-1"></iframe></div></div>
         <ul>
           <li><span><b>Everyone sees the score,</b> big and live</span></li>
           <li><span><b>Two designs:</b> Arena and Court</span></li>
@@ -220,5 +224,12 @@ footer .wrap { display: flex; gap: 20px; align-items: center; justify-content: s
     <span>Made by PP-Team</span>
   </div>
 </footer>
+<script>
+// Scale each live demo from its real tablet size down to the width of its frame.
+const DEMO_WIDTH = 1280
+const fit = (frame) => { frame.querySelector('iframe').style.transform = `scale(${frame.clientWidth / DEMO_WIDTH})` }
+const observer = new ResizeObserver((entries) => entries.forEach((e) => fit(e.target)))
+document.querySelectorAll('.demo').forEach((frame) => { fit(frame); observer.observe(frame) })
+</script>
 </body>
 </html>

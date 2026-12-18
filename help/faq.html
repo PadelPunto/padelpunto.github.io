@@ -22,27 +22,37 @@
     <span class="tag">FAQ</span>
     <h1>Got a <span>question?</span></h1>
     <p>The short answers. If yours isn’t here, just write to us.</p>
+    <nav class="toc" aria-label="On this page"><a href="#watch">The watch</a><a href="#tablet">The tablet</a><a href="#else">Everything else</a><a href="#ask">Still stuck?</a></nav>
   </div>
 </div>
 
 <section class="guide" data-word="FAQ">
   <div class="wrap">
-    <div class="qa-group">The watch</div>
+    <div class="qa-group" id="watch">The watch</div>
     <details class="qa"><summary>Which watches does it run on?</summary><div><p>The square Amazfit watches <b>Bip 6</b>, <b>Active 2 (Square)</b> and <b>Bip Max</b> with Zepp OS 4 or newer. Got another Amazfit with Zepp OS 4+? We are looking for <a href="https://github.com/PadelPunto/watch-zepp#-testers-wanted">testers</a>.</p></div></details>
     <details class="qa"><summary>Do I need my phone or the internet on court?</summary><div><p>No. Padel Punto runs on the watch alone, and the score call works offline. The phone is only needed to install the app.</p></div></details>
+    <details class="qa"><summary>The store still has an older version</summary><div><p>New versions reach the Zepp App Store only after Zepp’s review, which can take a few days. Want the newest now? Get it from the <a href="https://github.com/PadelPunto/watch-zepp/releases/latest">releases</a> and follow the <a href="https://github.com/PadelPunto/watch-zepp/blob/main/docs/INSTALL.md">install guide</a>.</p></div></details>
     <details class="qa"><summary>I tapped the wrong team</summary><div><p>Tap <kbd>↺</kbd>: it takes back the last point, as often as you like, even the winning point, until you end the match with <kbd>■</kbd>.</p></div></details>
     <details class="qa"><summary>I left the app in the middle of a match</summary><div><p>Nothing is lost. The match is saved, and <b>Continue</b> on the start screen brings it back.</p></div></details>
     <details class="qa"><summary>The app is in the wrong language</summary><div><p>Options → <b>Language</b>. <b>Like the watch</b> follows the watch; you can also pick English, German, Spanish, Italian or French. The score call is always in English, the padel standard.</p></div></details>
     <details class="qa"><summary>I changed a rule, but nothing happened</summary><div><p>Rule changes made while a match is open count from the <b>next</b> match.</p></div></details>
-    <div class="qa-group">The tablet</div>
+    <div class="qa-group" id="tablet">The tablet</div>
     <details class="qa"><summary>Panel doesn’t show the score</summary><div><p>Check these, in this order:</p><ul><li>Is Padel Punto <b>2.0 or newer</b> on the watch? The store can be a version behind; 2.0 is in the <a href="https://github.com/PadelPunto/watch-zepp/releases/latest">releases</a>.</li><li>Are watch and tablet <b>paired</b>? In the watch options the top button reads <b>Panel · </b> and a code, in lime.</li><li>Is <b>Bluetooth</b> on at the tablet, and Panel open?</li><li>Start a <b>new match</b> on the watch: it connects at the start of a match.</li></ul></div></details>
+    <details class="qa"><summary>Panel looks broken on an older tablet</summary><div><p>On Android 8 and 9, Panel uses the tablet’s built-in web view. If that was never updated, the layout can fall apart. Update <b>Android System WebView</b> in the Play Store and open Panel again. A Panel update that works with the old web view too is on the way.</p></div></details>
+    <details class="qa"><summary>Why does Panel ask for Bluetooth access?</summary><div><p>That is how the score gets from the watch to the tablet. Android calls it <b>Nearby devices</b>. Panel never uses it for your location, and it has no internet access at all.</p></div></details>
     <details class="qa"><summary>The tablet ran out of battery mid-match</summary><div><p>No problem: the watch keeps counting. When Panel is back, it catches up at once.</p></div></details>
     <details class="qa"><summary>Two courts next to each other, two tablets?</summary><div><p>Works. Each watch only connects to its own paired tablet, so they don’t get in each other’s way.</p></div></details>
     <details class="qa"><summary>Is Panel in the Google Play Store?</summary><div><p>Not yet. Download the APK from the <a href="https://github.com/PadelPunto/app-android/releases/latest">releases</a>, see <a href="panel.html">Set up Panel</a>.</p></div></details>
-    <div class="qa-group">Everything else</div>
+    <div class="qa-group" id="else">Everything else</div>
     <details class="qa"><summary>Does it cost anything?</summary><div><p>No. Both apps are free and open source (GPL-3.0). No ads, no account, no tracking.</p></div></details>
     <details class="qa"><summary>What happens with my data?</summary><div><p>Nothing leaves your devices. The score goes from the watch to your paired tablet over Bluetooth, and nowhere else. Your heart rate is shown during a match, never saved or sent. Details in the <a href="https://github.com/PadelPunto/watch-zepp/blob/main/PRIVACY.md">privacy policy of the apps</a>; this website is covered on <a href="../privacy.html">Privacy</a>.</p></div></details>
     <details class="qa"><summary>Something is wrong. How do I report it?</summary><div><p>Open an <a href="https://github.com/PadelPunto/watch-zepp/issues">issue on GitHub</a> or write to <a href="mailto:padel.punto.app@gmail.com">padel.punto.app@gmail.com</a>.</p><p>It helps a lot to add the <b>diagnostics</b>: on the watch open Options → About Padel Punto and tap the logo 5 times quickly. A photo of that page is enough.</p></div></details>
+    <div class="qa-group" id="ask">Still stuck?</div>
+    <div class="ways even">
+      <div class="way"><span class="tag">Email</span><h3>Write to us</h3><p><a href="mailto:padel.punto.app@gmail.com">padel.punto.app@gmail.com</a>. We answer as soon as we can.</p></div>
+      <div class="way" style="--color: var(--green)"><span class="tag">Watch app</span><h3>GitHub issue</h3><p>Found a bug? Open an <a href="https://github.com/PadelPunto/watch-zepp/issues">issue</a>. Issues are public.</p></div>
+      <div class="way" style="--color: var(--blue)"><span class="tag">Panel</span><h3>GitHub issue</h3><p>Something wrong on the tablet? Open an <a href="https://github.com/PadelPunto/app-android/issues">issue</a>.</p></div>
+    </div>
     <div class="next"><a href="panel.html"><span class="label">← Back</span><b>Set up Panel</b></a><a class="later" href="../index.html#apps"><span class="label">Next →</span><b>Get the apps</b></a></div>
   </div>
 </section>

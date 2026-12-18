@@ -232,7 +232,7 @@ kbd { font: 700 15px Ubuntu; background: var(--tile); border: 1px solid var(--li
 .app .note { margin: 18px 0 16px; }
 .qa { background: var(--row); border-radius: 14px; margin-bottom: 10px; }
 .qa summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 20px; align-items: center;
-  padding: 18px 22px; font: italic 900 25px/1.1 Barlow; text-transform: uppercase; }
+  padding: 18px 22px; font: 600 25px/1.2 Barlow; letter-spacing: .01em; }
 .qa summary::-webkit-details-marker { display: none; }
 .qa summary::after { content: "+"; color: var(--lime); font-size: 34px; line-height: .6; transition: transform .15s; }
 .qa[open] summary::after { transform: rotate(45deg); }

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback – Padel Punto</title>
+<meta name="description" content="Found a bug or have an idea for Padel Punto? Tell us.">
+<link rel="icon" href="images/logo.svg">
+<link rel="stylesheet" href="css/site.css">
+<!-- Spam protection: ALTCHA proof of work, served by the form service (no cookies, no third-party captcha). -->
+<script async defer src="https://api.formdall.de/api/v1/altcha/widget.js" type="module"></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="wordmark" href="index.html"><img src="images/logo.svg" alt="">Padel <b>Punto</b></a>
+    <nav><a href="index.html#how">How it works</a><a href="index.html#apps">Get it</a><a href="index.html#help">Help</a><a href="index.html#code">Open source</a><a class="feedback" href="feedback.html" aria-current="page">Feedback</a></nav>
+  </div>
+</header>
+
+<div class="guide-hero">
+  <div class="wrap">
+    <a class="back" href="index.html">← Home</a><br>
+    <span class="tag">Feedback</span>
+    <h1>Tell <span>us</span></h1>
+    <p>A bug, an idea, a question: every message is read. Padel Punto gets better with what you tell us.</p>
+  </div>
+</div>
+
+<section class="guide" data-word="Feedback">
+  <div class="wrap feedback-layout">
+    <!-- The form service (Formdall, Germany) answers fetch() with JSON, so the page shows its own
+         thank-you. FORM_KEY is the key of the form in the Formdall dashboard. -->
+    <form class="form" id="feedback" action="https://api.formdall.de/api/v1/f/FORM_KEY" method="post">
+      <fieldset>
+        <legend>What is it?</legend>
+        <div class="choices">
+          <input type="radio" name="kind" id="kind-bug" value="Bug" required><label for="kind-bug">Bug</label>
+          <input type="radio" name="kind" id="kind-idea" value="Idea"><label for="kind-idea">Idea</label>
+          <input type="radio" name="kind" id="kind-question" value="Question"><label for="kind-question">Question</label>
+          <input type="radio" name="kind" id="kind-other" value="Other"><label for="kind-other">Other</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>About</legend>
+        <div class="choices">
+          <input type="radio" name="app" id="app-watch" value="Watch app" checked><label for="app-watch">Watch app</label>
+          <input type="radio" name="app" id="app-panel" value="Panel"><label for="app-panel">Panel</label>
+          <input type="radio" name="app" id="app-site" value="Website"><label for="app-site">Website</label>
+        </div>
+      </fieldset>
+      <label class="field">Your message
+        <textarea name="message" rows="6" required maxlength="4000" placeholder="What happened, or what would you like?"></textarea>
+      </label>
+      <label class="field only-bug">Watch and version <span>optional</span>
+        <input type="text" name="device" maxlength="120" placeholder="e.g. Bip 6, Padel Punto 2.0.0">
+      </label>
+      <label class="field">Email <span>optional, only if you want an answer</span>
+        <input type="email" name="email" maxlength="200" autocomplete="email" placeholder="you@example.com">
+      </label>
+      <altcha-widget challenge="https://api.formdall.de/api/v1/altcha/challenge" name="altcha"></altcha-widget>
+      <div class="send">
+        <button class="button primary" type="submit">Send</button>
+        <p class="status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <div class="form thanks" id="thanks" hidden>
+      <span class="tag">Sent</span>
+      <h2>Thank <span>you!</span></h2>
+      <p>Your message is on its way. If you left your email, you’ll get an answer.</p>
+      <p><a class="button" href="index.html">Back home</a></p>
+    </div>
+
+    <aside class="side">
+      <div class="way"><span class="tag dim">Faster</span><h3>Check the FAQ</h3><p>Many questions are answered in <a href="help/faq.html">Questions</a>.</p></div>
+      <div class="way"><span class="tag dim">Bug report</span><h3>Add diagnostics</h3><p>On the watch: Options → About Padel Punto, tap the logo 5 times quickly. Write down the model, firmware and any errors it shows.</p></div>
+      <div class="way"><span class="tag dim">GitHub</span><h3>Prefer issues?</h3><p>Open one for the <a href="https://github.com/PadelPunto/watch-zepp/issues">watch app</a> or <a href="https://github.com/PadelPunto/app-android/issues">Panel</a>.</p></div>
+      <p class="privacy"><b>Privacy:</b> your message goes to our form service Formdall (servers in Germany) and from there to us. Formdall deletes it after 14 days. No cookies, no tracking. Your email is only used to answer you. <a href="privacy.html">More on privacy</a>.</p>
+    </aside>
+  </div>
+</section>
+
+<footer>
+  <div class="signoff" aria-hidden="true">Padel Punto</div>
+  <div class="bar"><div class="wrap">
+    <a class="wordmark" href="index.html"><img src="images/logo.svg" alt="">Padel <b>Punto</b></a>
+    <nav class="links"><a href="index.html#help">Guides</a><a href="feedback.html">Feedback</a><a href="privacy.html">Privacy</a><a href="https://github.com/PadelPunto">GitHub</a></nav>
+    <span>Made by PP-Team</span>
+  </div></div>
+</footer>
+<script>
+// Sends the form in the background and shows our own thank-you (the service answers with JSON).
+const form = document.getElementById('feedback')
+const status = form.querySelector('.status')
+const button = form.querySelector('button')
+form.addEventListener('submit', async (event) => {
+  event.preventDefault()
+  button.disabled = true
+  status.className = 'status'
+  status.textContent = 'Sending …'
+  try {
+    const response = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) })
+    const answer = await response.json().catch(() => ({}))
+    if (response.ok && answer.success) {
+      form.hidden = true
+      document.getElementById('thanks').hidden = false
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      return
+    }
+    status.textContent = answer.error === 'captcha_failed'
+      ? 'The spam check did not pass. Please tick it again and send.'
+      : 'That did not work. Please try again in a moment.'
+  } catch {
+    status.textContent = 'No connection. Please check your internet and try again.'
+  }
+  status.className = 'status error'
+  button.disabled = false
+})
+</script>
+</body>
+</html>

@@ -168,9 +168,16 @@ footer { margin-top: 90px; overflow: hidden; color: var(--muted); font-size: 15p
   color: transparent; -webkit-text-stroke: 2px rgba(212,245,60,.35); margin-bottom: -.06em; }
 footer .bar { border-top: 1px solid var(--line); background: var(--ink); position: relative; padding: 30px 0 46px; }
 footer .wrap { display: flex; gap: 20px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+footer .links { display: flex; gap: 6px; flex-wrap: wrap; }
+footer .links a { text-decoration: none; font: 800 15px Barlow; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+  padding: 6px 12px; border-radius: 6px; }
+footer .links a:hover { background: var(--row); color: var(--white); }
+/* Feedback stays visible in the header, also on phones; a lime outline sets it apart. */
+header nav a.feedback { color: var(--lime); box-shadow: inset 0 0 0 1px rgba(212,245,60,.45); }
+header nav a.feedback:hover { background: var(--lime); color: var(--ink); }
 
 @media (max-width: 860px) {
-  header nav { display: none; }
+  header nav a:not(.feedback) { display: none; }
   .apps, .open-source { grid-template-columns: 1fr; }
   .help { grid-template-columns: 1fr 1fr; }
   .row { grid-template-columns: 70px 1fr; gap: 16px; }
@@ -333,4 +340,48 @@ kbd { font: 700 15px Ubuntu; background: var(--tile); border: 1px solid var(--li
   .shots { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 14px 8px; }
   .shots figcaption { font-size: 14px; }
   .shots figcaption span { font-size: 12px; }
+}
+/* Feedback page: the form on the left, tips and the privacy note on the right. */
+.feedback-layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: 18px; align-items: start; }
+.form { background: var(--row); border-radius: 16px; padding: 28px; }
+.form fieldset { border: 0; padding: 0; margin: 0 0 20px; }
+.form legend, .field { font: italic 900 15px Barlow; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.form legend { margin-bottom: 10px; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choices input { position: absolute; opacity: 0; pointer-events: none; }
+.choices label { cursor: pointer; font: 800 16px Barlow; letter-spacing: .1em; text-transform: uppercase; color: #c9cfd4;
+  background: var(--tile); border: 1px solid var(--line); padding: 8px 16px; border-radius: 6px; transition: border-color .15s; }
+.choices label:hover { border-color: rgba(212,245,60,.45); }
+.choices input:checked + label { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+.choices input:focus-visible + label { outline: 2px solid var(--white); outline-offset: 2px; }
+.field { display: block; margin: 0 0 18px; }
+.field span { font: 500 13px Ubuntu; letter-spacing: 0; text-transform: none; margin-left: 6px; }
+.field input, .field textarea { display: block; width: 100%; margin-top: 8px; background: var(--tile); color: var(--white);
+  border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font: 500 16px/1.5 Ubuntu; resize: vertical; }
+.field input::placeholder, .field textarea::placeholder { color: #5d656d; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--lime); box-shadow: 0 0 0 3px rgba(212,245,60,.15); }
+.form:not(:has(#kind-bug:checked)) .only-bug { display: none; }
+altcha-widget { display: block; margin: 0 0 22px; --altcha-max-width: 100%; --altcha-border-radius: 10px; --altcha-border-width: 1px;
+  --altcha-color-base: #101316; --altcha-color-base-content: #c9cfd4; --altcha-border-color: rgba(255,255,255,.12);
+  --altcha-color-neutral: #3a4148; --altcha-color-neutral-content: #f2f4f5; --altcha-color-primary: #d4f53c;
+  --altcha-color-primary-content: #0b0d0f; --altcha-color-success: #5ee08a; --altcha-color-success-content: #0b0d0f;
+  --altcha-color-error: #ff7a6b; --altcha-color-error-content: #0b0d0f; }
+.send { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+button.button { border: 0; background: none; cursor: pointer; }
+button.button:disabled { opacity: .5; cursor: wait; }
+.status { margin: 0; color: var(--muted); }
+.status.error { color: #ff7a6b; }
+.thanks h2 { font: italic 900 clamp(44px, 6vw, 72px)/.9 Barlow; text-transform: uppercase; margin: 14px 0 12px; }
+.thanks h2 span { color: var(--lime); }
+.thanks p { color: #c9cfd4; }
+.side { display: grid; gap: 12px; }
+.side .way { background: var(--row); }
+.side .way a, .privacy a { color: var(--lime); }
+.side .way p { color: #c9cfd4; margin: 0; }
+.privacy { font-size: 14px; color: var(--muted); margin: 4px 4px 0; }
+.privacy b { color: #c9cfd4; }
+@media (max-width: 860px) {
+  .feedback-layout { grid-template-columns: 1fr; }
+  .form { padding: 20px; }
+  header nav { margin-left: auto; }
 }

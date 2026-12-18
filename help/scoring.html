@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Scoring – Padel Punto</title>
-<meta name="description" content="How Padel Punto counts: Advantage, Golden Point, Star Point, tiebreaks, third set and change of ends.">
+<title>Options explained – Padel Punto</title>
+<meta name="description" content="Every option of Padel Punto explained: Advantage, Golden Point, Star Point, sets, tiebreaks, change of ends, teams and more.">
 <link rel="icon" href="../images/logo.svg">
 <link rel="stylesheet" href="../css/site.css">
 </head>
@@ -20,58 +20,132 @@
   <div class="wrap">
     <a class="back" href="../index.html#help">← All guides</a><br>
     <span class="tag">Rules</span>
-    <h1>How it <span>counts</span></h1>
-    <p>The padel rules behind every option, and what Padel Punto does by default.</p>
+    <h1>Options <span>explained</span></h1>
+    <p>Everything you can set on the watch, what it means on the court, and what is set by default.</p>
+    <nav class="toc" aria-label="On this page"><a href="#basics">How it works</a><a href="#scoring">40:40</a><a href="#sets">Sets &amp; games</a><a href="#third">3rd set</a><a href="#ends">Change ends</a><a href="#teams">Teams</a><a href="#in-match">In the match</a><a href="#general">General</a><a href="#panel">Panel &amp; info</a></nav>
   </div>
 </div>
 
 <section class="guide" data-word="Rules">
   <div class="wrap">
-    <div class="step">
+    <div class="step" id="basics">
       <div class="number">1</div>
-      <div><h2>Points</h2>
-        <p>A game is counted <b>15 – 30 – 40 – game</b>, like in tennis. What happens at <b>40:40</b> is up to you, under Options → <b>Scoring</b>:</p>
-        <table class="rules"><tr><th>Scoring</th><th>At 40:40</th></tr>
-        <tr><td>Advantage</td><td>The classic way: a team must win two points in a row. Default.</td></tr>
-        <tr><td>Golden Point</td><td>The next point wins the game.</td></tr>
-        <tr><td>Star Point</td><td>The FIP rule of 2026: advantage is played twice; at the third deuce the next point wins.</td></tr></table>
+      <div><h2>How the options work</h2>
+        <p class="lead">Tap the <b>gear</b> on the start screen. <b>Tap a card</b> to switch to its next value: it is saved at once.</p>
+        <ul><li>The dots on a card show how many values it has, and which one is set.</li>
+        <li><b>Done</b> (or swipe right) goes back.</li>
+        <li>Rule changes during an open match count from the <b>next</b> match.</li></ul>
+        <p class="note">Not sure? Leave everything as it is: the defaults, marked in lime on this page, are the classic padel rules.</p>
       </div>
+      <figure><img src="../images/guide/options.png" alt="The options on the watch" loading="lazy"></figure>
     </div>
-    <div class="step">
+
+    <div class="step" id="scoring">
       <div class="number">2</div>
-      <div><h2>Games and sets</h2>
-        <table class="rules"><tr><th>Option</th><th>Values</th></tr>
-        <tr><td>Sets</td><td><b>Best of 3</b> (default) or <b>1 set</b></td></tr>
-        <tr><td>Games per set</td><td><b>6:</b> a set is won with 6 games and a lead of two, with a tiebreak to 7 at 6:6. Default.<br><b>4 (short sets):</b> the FIP alternative, 4 games, tiebreak at 4:4.</td></tr></table>
-        <p>In a <b>tiebreak</b> the points are counted 1, 2, 3 … and a team needs 7 with a lead of two.</p>
+      <div><p class="group">Rules</p><h2>Scoring: what happens at 40:40</h2>
+        <div class="values"><span class="v def">Advantage</span><span class="v">Golden Point</span><span class="v">Star Point</span></div>
+        <div class="shots">
+          <figure><img src="../images/guide/advantage.png" alt="Advantage" loading="lazy"><figcaption>Advantage<span>“AD” and 4 bars</span></figcaption></figure>
+          <figure><img src="../images/guide/golden.png" alt="Golden Point at 40:40" loading="lazy"><figcaption>Golden Point<span>Both lime bars: receivers choose the side</span></figcaption></figure>
+          <figure><img src="../images/guide/star.png" alt="Star Point, deuce 2 of 3" loading="lazy"><figcaption>Star Point<span>Counts the deuces: 2/3</span></figcaption></figure>
+        </div>
+        <dl>
+          <dt>Advantage</dt><dd>The classic way: a team must win <b>two points in a row</b>. A game can go on for a while.<p class="seq"><span>40:40</span><i>→</i><span>AD</span><i>→</i><span>40:40</span><i>→</i><span>AD</span><i>→</i><span class="hot">Game</span></p></dd>
+          <dt>Golden Point</dt><dd>At 40:40 the <b>next point wins</b>. The receivers choose the side they receive on.<p class="seq"><span>40:40</span><i>→</i><span class="hot">Game</span></p></dd>
+          <dt>Star Point</dt><dd>FIP rule of 2026: advantage is played twice, at the <b>third deuce</b> the next point wins.<p class="seq"><span>40:40 · 1/3</span><i>→</i><span>AD</span><i>→</i><span>40:40 · 2/3</span><i>→</i><span>AD</span><i>→</i><span>40:40 · 3/3</span><i>→</i><span class="hot">Game</span></p></dd>
+        </dl>
       </div>
     </div>
-    <div class="step">
+
+    <div class="step" id="sets">
       <div class="number">3</div>
-      <div><h2>The third set</h2>
-        <p>Only with best of 3, when it is 1:1 in sets. Options → <b>3rd set</b>:</p>
-        <table class="rules"><tr><th>3rd set</th><th>What happens</th></tr>
-        <tr><td>Normal</td><td>A normal set with a tiebreak. Default.</td></tr>
-        <tr><td>No tiebreak</td><td>FIP rule 1.4: no tiebreak at 6:6, play on until one team leads by two games (8:6, 9:7 …).</td></tr>
-        <tr><td>Tiebreak to 7 / 10</td><td>A match tiebreak instead of the third set.</td></tr></table>
+      <div><p class="group">Rules</p><h2>Sets and games</h2>
+        <div class="opt"><h3>Sets</h3><div class="values"><span class="v def">Best of 3</span><span class="v">1 set</span></div>
+          <dl><dt>Best of 3</dt><dd>Two sets won wins the match.<p class="seq"><span>6:4</span><i>·</i><span>3:6</span><i>·</i><span class="hot">6:2</span></p></dd>
+          <dt>1 set</dt><dd>One set decides. Good for a short booking.<p class="seq"><span class="hot">6:4</span></p></dd></dl></div>
+        <div class="opt"><h3>Games per set</h3><div class="values"><span class="v def">6 (normal)</span><span class="v">4 (short sets)</span></div>
+          <dl><dt>6</dt><dd>6 games with a lead of two; at <b>6:6</b> a tiebreak.<p class="seq"><span>6:4</span><i>·</i><span>7:5</span><i>·</i><span>7:6</span></p></dd>
+          <dt>4</dt><dd>The FIP short set: 4 games, tiebreak at <b>4:4</b>.<p class="seq"><span>4:2</span><i>·</i><span>5:3</span><i>·</i><span>5:4</span></p></dd></dl></div>
+        <div class="opt"><h3>The tiebreak</h3>
+          <p>Points count <b>1, 2, 3 …</b>; first to <b>7 with a lead of two</b> wins the set. The serve changes after the first point, then every two points.</p>
+          <p class="seq"><span>7:3</span><i>·</i><span>7:5</span><i>·</i><span>9:7</span></p></div>
       </div>
+      <figure><img src="../images/guide/tiebreak.png" alt="A tiebreak on the watch" loading="lazy"></figure>
     </div>
-    <div class="step">
+
+    <div class="step" id="third">
       <div class="number">4</div>
-      <div><h2>Change of ends</h2>
-        <table class="rules"><tr><th>Change ends</th><th>When</th></tr>
-        <tr><td>Games 1, 3, 5 …</td><td>The official rule: after every odd game of a set, and every 6 points in a tiebreak. Default.</td></tr>
-        <tr><td>After the set</td><td>Only at the end of each set, common in leisure play.</td></tr>
-        <tr><td>Never</td><td>No change of ends.</td></tr></table>
-        <p><b>Breaks</b> (optional, off by default): a countdown of 90 seconds at a change of ends and 2 minutes after a set, the most the FIP rules allow. The watch buzzes when the break is over.</p>
+      <div><p class="group">Rules</p><h2>The third set</h2>
+        <div class="values"><span class="v def">Normal</span><span class="v">No tiebreak</span><span class="v">Tiebreak to 7</span><span class="v">Tiebreak to 10</span></div>
+        <p>Only with <b>best of 3</b>, when it is <b>1:1 in sets</b>. The last result shows the difference:</p>
+        <dl>
+          <dt>Normal</dt><dd>A normal set with a tiebreak at 6:6.<p class="seq"><span>6:4</span><i>·</i><span>4:6</span><i>·</i><span class="hot">7:6</span></p></dd>
+          <dt>No tiebreak</dt><dd>FIP rule 1.4: play on until a team leads by two games. Can take long.<p class="seq"><span>6:4</span><i>·</i><span>4:6</span><i>·</i><span class="hot">9:7</span></p></dd>
+          <dt>Tiebreak to 7</dt><dd>No third set: a <b>match tiebreak</b> to 7 decides. Quick.<p class="seq"><span>6:4</span><i>·</i><span>4:6</span><i>·</i><span class="hot">[7:5]</span></p></dd>
+          <dt>Tiebreak to 10</dt><dd>The “super tiebreak” of tournaments, to 10.<p class="seq"><span>6:4</span><i>·</i><span>4:6</span><i>·</i><span class="hot">[10:8]</span></p></dd>
+        </dl>
       </div>
     </div>
-    <div class="step">
+
+    <div class="step" id="ends">
       <div class="number">5</div>
-      <div><h2>Good to know</h2>
-        <ul><li>Rule changes made while a match is open count from the <b>next</b> match.</li>
-        <li>The <b>score call</b> (Options → General) says the score after every point, in English, offline. It is off by default.</li>
-        <li>Every option, with all its values: <a href="https://github.com/PadelPunto/watch-zepp/blob/main/docs/OPTIONS.md">Options explained</a>.</li></ul>
+      <div><p class="group">Rules</p><h2>Change of ends</h2>
+        <div class="values"><span class="v def">Games 1, 3, 5 …</span><span class="v">After the set</span><span class="v">Never</span></div>
+        <dl>
+          <dt>Games 1, 3, 5 …</dt><dd>The official rule: after every odd game, and every 6 points in a tiebreak. Fair against sun and wind.<p class="seq"><span>1</span><i class="swap">⇄</i><span>2</span><span>3</span><i class="swap">⇄</i><span>4</span><span>5</span><i class="swap">⇄</i><span>6</span><span>7</span><i class="swap">⇄</i><i>…</i></p></dd>
+          <dt>After the set</dt><dd>Only between the sets, common in leisure play.<p class="seq"><span>Set 1</span><i class="swap">⇄</i><span>Set 2</span><i class="swap">⇄</i><span>Set 3</span></p></dd>
+          <dt>Never</dt><dd>Stay on your side, for example indoors.</dd>
+        </dl>
+        <p>The watch shows <b>Change ends</b> and buzzes twice (see <a href="#in-match">In the match</a>).</p>
+      </div>
+    </div>
+
+    <div class="step" id="teams">
+      <div class="number">6</div>
+      <div><h2>Teams</h2>
+        <div class="opt"><h3>Name</h3><div class="values"><span class="v def">Team colour</span><span class="v">your own name</span></div>
+          <p>Up to <b>8 characters</b>, typed on the watch keyboard. <b>Long press</b> the card for the default name again.</p></div>
+        <div class="opt"><h3>Colour</h3><div class="values"><span class="v def" style="color:#5ee08a">Green</span><span class="v def" style="color:#6aa8ff">Blue</span><span class="v">Orange</span><span class="v">Pink</span><span class="v">Purple</span><span class="v">Red</span><span class="v">Turquoise</span><span class="v">White</span></div>
+          <p>The two teams never get the same colour: a tap skips the other team’s colour.</p></div>
+        <p class="note"><b>Team 1 is your team</b>: always at the bottom of the match screen, like you see the court.</p>
+      </div>
+      <figure><img src="../images/guide/options-teams.png" alt="The team options on the watch" loading="lazy"></figure>
+    </div>
+
+    <div class="step" id="in-match">
+      <div class="number">7</div>
+      <div><h2>In the match</h2>
+        <div class="opt"><h3>Change-ends signal</h3><div class="values"><span class="v def">Vibrate twice</span><span class="v">Show only</span></div>
+          <p>Feel the change of ends during a rally, or only see the badge.</p></div>
+        <div class="opt"><h3>Breaks</h3><div class="values"><span class="v def">Off</span><span class="v">On</span></div>
+          <p>A countdown in the badge: <b>90 s</b> at a change of ends, <b>2 min</b> after a set, the FIP maximum. The watch buzzes when it’s over; a point played ends it early. None after the first game of a set or in a tiebreak.</p></div>
+        <div class="opt"><h3>Display in match</h3><div class="values"><span class="v def">Always on</span><span class="v">Like the watch</span></div>
+          <p><b>Always on</b>: the score is there at a glance, even with your wrist down. <b>Like the watch</b> uses its own screen timeout and saves battery.</p></div>
+      </div>
+      <figure><img src="../images/guide/options-match.png" alt="The match options on the watch" loading="lazy"></figure>
+    </div>
+
+    <div class="step" id="general">
+      <div class="number">8</div>
+      <div><h2>General</h2>
+        <div class="opt"><h3>Language</h3><div class="values"><span class="v def">Like the watch</span><span class="v">Deutsch</span><span class="v">English</span><span class="v">Español</span><span class="v">Italiano</span><span class="v">Français</span></div>
+          <p><b>Like the watch</b> follows the watch language; any other keeps the app in that language.</p></div>
+        <div class="opt"><h3>Score call (English)</h3><div class="values"><span class="v def">Off</span><span class="v">Low</span><span class="v">High</span></div>
+          <p>After every point the watch says the score out loud, in English like in padel. Works offline; Low and High set the volume.</p></div>
+        <div class="opt"><h3>Heart rate in match</h3><div class="values"><span class="v def">Show</span><span class="v">Off</span></div>
+          <p>Your heart rate on the top line. <b>Off</b> leaves the sensor off and saves battery. Never saved or sent.</p></div>
+      </div>
+      <figure><img src="../images/guide/options-general.png" alt="The general options on the watch" loading="lazy"></figure>
+    </div>
+
+    <div class="step" id="panel">
+      <div class="number">9</div>
+      <div><h2>Panel and info</h2>
+        <div class="opt"><h3>Pair panel</h3>
+          <p>The grey button at the very top. Connects the watch to <a href="panel.html">Padel Punto Panel</a>, the big score on a tablet. Once paired it reads <b>Panel · 4711</b> in lime, and every match connects by itself. Nothing is sent without a paired Panel.</p></div>
+        <div class="opt"><h3>About Padel Punto</h3>
+          <p>The card with the version: contact and “Open source · free”. Tap the logo there <b>5 times quickly</b> for <b>Diagnostics</b> (watch model, storage, error log), handy for a bug report.</p></div>
+        <p class="note">Not in the options, because you choose it each time: <b>who serves first</b>, <b>court time</b> and <b>training</b>. See <a href="first-steps.html">First steps</a>.</p>
       </div>
     </div>
     <div class="next"><a href="first-steps.html"><span class="label">← Back</span><b>First steps</b></a><a class="later" href="panel.html"><span class="label">Next →</span><b>Set up Panel</b></a></div>
@@ -81,7 +155,7 @@
 <section id="help" data-word="Help">
   <div class="wrap">
     <div class="section-head"><span class="num">?</span><h2>More help</h2><span class="tag dim">Guides</span></div>
-    <div class="help"><a href="first-steps.html"><span class="tag dim">Start</span><h3>First steps</h3><p>Install the app, play your first match.</p></a><a href="scoring.html" class="current" aria-current="page"><span class="tag dim">Rules</span><h3>Scoring</h3><p>Advantage, Golden Point, Star Point, tiebreaks.</p></a><a href="panel.html"><span class="tag dim">Tablet</span><h3>Set up Panel</h3><p>Install it and pair it with your watch.</p></a><a href="faq.html"><span class="tag dim">FAQ</span><h3>Questions</h3><p>When something doesn’t work.</p></a></div>
+    <div class="help"><a href="first-steps.html"><span class="tag dim">Start</span><h3>First steps</h3><p>Install the app, buttons, spin, match screen.</p></a><a href="scoring.html" class="current" aria-current="page"><span class="tag dim">Rules</span><h3>Options explained</h3><p>Every rule and setting, and what it means.</p></a><a href="panel.html"><span class="tag dim">Tablet</span><h3>Set up Panel</h3><p>Install it and pair it with your watch.</p></a><a href="faq.html"><span class="tag dim">FAQ</span><h3>Questions</h3><p>When something doesn’t work.</p></a></div>
   </div>
 </section>
 

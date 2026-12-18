@@ -18,3 +18,4 @@ Open `index.html` in a browser to look at it; nothing needs to be built.
 
 [GPL-3.0](LICENSE), like the apps. The fonts keep their own licences: Barlow Condensed under the
 [SIL Open Font License](fonts/OFL-BarlowCondensed.txt), Ubuntu under the [Ubuntu Font Licence](fonts/UFL.txt).
+The Panel demo in `panel/` also uses Bebas Neue, under the [SIL Open Font License](panel/fonts/OFL-BebasNeue.txt).

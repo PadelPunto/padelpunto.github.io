@@ -22,54 +22,83 @@
     <span class="tag">Tablet</span>
     <h1>Set up <span>Panel</span></h1>
     <p>The score from your watch, big on a tablet at the court. Set it up once, then it just works.</p>
+    <nav class="toc" aria-label="On this page"><a href="#need">What you need</a><a href="#install">Install</a><a href="#pair">Pair</a><a href="#play">Play</a><a href="#designs">Designs</a><a href="#unpair">Unpair</a></nav>
   </div>
 </div>
 
 <section class="guide" data-word="Tablet">
   <div class="wrap">
-    <div class="step">
+    <div class="step" id="need">
       <div class="number">1</div>
       <div><h2>What you need</h2>
-        <ul><li>An <b>Android tablet or phone</b> with Android 8 or newer, with Bluetooth.</li>
-        <li>Your watch with <b>Padel Punto 2.0 or newer</b>. If the Zepp App Store still offers an older version, install 2.0 from the <a href="https://github.com/PadelPunto/watch-zepp/releases/latest">releases</a>.</li></ul>
-        <p>No phone, no Wi-Fi, no account: the watch talks to the tablet directly over Bluetooth.</p>
+        <div class="ways even">
+          <div class="way" style="--color: var(--blue)"><span class="tag">Tablet</span><h3>Android 8+</h3><p>Any Android tablet or phone with Bluetooth. Bigger is better at the court.</p></div>
+          <div class="way" style="--color: var(--green)"><span class="tag">Watch</span><h3>Padel Punto 2.0+</h3><p>Store still older? Get 2.0 from the <a href="https://github.com/PadelPunto/watch-zepp/releases/latest">releases</a>.</p></div>
+          <div class="way"><span class="tag dim">Nothing else</span><h3>No Wi-Fi</h3><p>No phone, no internet, no account: watch and tablet talk directly over Bluetooth.</p></div>
+        </div>
       </div>
     </div>
-    <div class="step">
+
+    <div class="step" id="install">
       <div class="number">2</div>
       <div><h2>Install Panel</h2>
         <ol><li>On the tablet, download <b>PadelPuntoPanel-….apk</b> from the <a href="https://github.com/PadelPunto/app-android/releases/latest">releases</a>.</li>
-        <li>Open it and allow installing from this source when Android asks.</li>
-        <li>Start <b>Padel Punto Panel</b> and allow Bluetooth (“Nearby devices”).</li></ol>
-        <p>Updates install over the old version and keep the pairing.</p>
+        <li>Open it; allow installing from this source when Android asks.</li>
+        <li>Start <b>Padel Punto Panel</b> and allow <b>Nearby devices</b> (Bluetooth).</li></ol>
+        <p class="note">Updates install over the old version and keep the pairing.</p>
       </div>
       <figure class="wide"><img src="../images/guide/home.png" alt="The start screen of Panel: three steps" loading="lazy"></figure>
     </div>
-    <div class="step">
+
+    <div class="step" id="pair">
       <div class="number">3</div>
       <div><h2>Pair, once</h2>
-        <ol><li>On the tablet, tap <b>Pair watch</b>.</li>
-        <li>On the watch, open <b>Options</b> and tap <b>Pair panel</b> at the very top, then <b>Pair</b>.</li>
-        <li>Both show the same number. If it matches, tap <b>Yes</b> on the tablet. The watch says <b>Paired</b>.</li></ol>
-        <p>On the watch the button now reads <b>Panel · 1234</b> (the code of your tablet) in lime.</p>
+        <p class="lead">Four taps, and the two know each other for good.</p>
+        <div class="flowcards">
+          <div class="flowcard"><span class="tag" style="--color: var(--blue)">A · Tablet</span>
+            <div class="pics"><img src="../images/guide/home.png" alt="Panel: Pair watch" loading="lazy"></div>
+            <h3>Pair watch</h3><p>Tap it on the tablet. It waits for the watch.</p></div>
+          <div class="flowcard"><span class="tag" style="--color: var(--green)">B · Watch</span>
+            <div class="pics"><img src="../images/guide/pair-how.png" alt="The watch: Pair" loading="lazy"></div>
+            <h3>Pair panel → Pair</h3><p>In the <b>Options</b>, the grey button at the very top.</p></div>
+          <div class="flowcard"><span class="tag">C · Both</span>
+            <div class="pics"><img src="../images/guide/check.png" alt="The tablet shows 27" loading="lazy"><img src="../images/guide/pair-check.png" alt="The watch shows 27" loading="lazy"></div>
+            <h3>Same number?</h3><p>If both show the same number, tap <b>Yes</b> on the tablet.</p></div>
+          <div class="flowcard"><span class="tag" style="--color: var(--green)">D · Done</span>
+            <div class="pics"><img src="../images/guide/pair-options.png" alt="The options: Panel · 7394 in lime" loading="lazy"></div>
+            <h3>Paired</h3><p>The button now reads <b>Panel · 7394</b> in lime: the code of your tablet.</p></div>
+        </div>
       </div>
-      <figure class="wide"><img src="../images/guide/check.png" alt="Pairing: the tablet asks whether the watch shows the same number" loading="lazy"></figure>
     </div>
-    <div class="step">
+
+    <div class="step" id="play">
       <div class="number">4</div>
       <div><h2>Play</h2>
-        <p>Start a match on the watch as always. It connects by itself, and the tablet shows points, games, sets, serve and the time, live.</p>
-        <p><b>The watch stays the boss:</b> if the tablet runs out of battery or loses the connection, the watch keeps counting and catches the tablet up as soon as it is back.</p>
+        <p class="lead">Start a match on the watch as always. <b>It connects by itself</b>, and the tablet shows points, games, sets, serve and the time, live.</p>
+        <p class="note"><b>The watch stays the boss.</b> If the tablet runs out of battery or loses the connection, the watch keeps counting and catches the tablet up as soon as it is back.</p>
       </div>
       <figure class="wide"><img src="../images/guide/arena.png" alt="The Arena design on the tablet" loading="lazy"></figure>
     </div>
-    <div class="step">
+
+    <div class="step" id="designs">
       <div class="number">5</div>
       <div><h2>Pick a design</h2>
-        <p>Tap the tablet screen, then <b>Design</b>: <b>Arena</b> is a TV-style scoreboard, <b>Court</b> shows two halves of a court in the team colours. The tablet remembers your choice.</p>
-        <p>To unpair, use the bar at the bottom of the tablet, or <b>Unpair</b> on the pairing page of the watch.</p>
+        <p>Tap the tablet screen, then <b>Design</b>. The tablet remembers your choice.</p>
+        <div class="shots big">
+          <figure><img src="../images/guide/arena.png" alt="Arena design" loading="lazy"><figcaption>Arena<span>A TV-style scoreboard: sets, games, points in rows.</span></figcaption></figure>
+          <figure><img src="../images/guide/court.png" alt="Court design" loading="lazy"><figcaption>Court<span>Two halves of a court in the team colours, huge points.</span></figcaption></figure>
+        </div>
       </div>
-      <figure class="wide"><img src="../images/guide/court.png" alt="The Court design on the tablet" loading="lazy"></figure>
+    </div>
+
+    <div class="step" id="unpair">
+      <div class="number">6</div>
+      <div><h2>Pair again or unpair</h2>
+        <ul><li><b>On the watch:</b> Options → <b>Panel · 7394</b>. There you can <b>Pair again</b> (a new tablet) or <b>Unpair</b>.</li>
+        <li><b>On the tablet:</b> use the bar at the bottom of the screen.</li></ul>
+        <p>Without a paired Panel the watch sends nothing at all.</p>
+      </div>
+      <figure><img src="../images/guide/pair-done.png" alt="The watch: paired with PPP-7394" loading="lazy"></figure>
     </div>
     <div class="next"><a href="scoring.html"><span class="label">← Back</span><b>Options explained</b></a><a class="later" href="faq.html"><span class="label">Next →</span><b>Questions</b></a></div>
   </div>

@@ -12,7 +12,30 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 WATCH = os.path.join(HERE, '..', '..', 'Uhr')
 OUT = os.path.join(HERE, '..', 'images', 'guide')
 sys.path.insert(0, os.path.join(WATCH, 'tools'))
-from readme_art import draw_screen, watch  # noqa: E402
+import readme_art  # noqa: E402
+from readme_art import draw_screen, watch, roboto, rgb  # noqa: E402
+
+# readme_art draws every text on one line; text_style 1 (wrap) breaks it into lines that fit the
+# box, centered as a block in its height.
+_one_line = readme_art.draw_text
+def draw_text(d, p, color):
+    if p.get('text_style') != 1 or not p.get('text'):
+        return _one_line(d, p, color)
+    f = roboto(p.get('text_size', 24))
+    lines, line = [], ''
+    for word in str(p['text']).split():
+        test = (line + ' ' + word).strip()
+        if line and d.textlength(test, font=f) > p['w']:
+            lines.append(line)
+            line = word
+        else:
+            line = test
+    lines.append(line)
+    step = p.get('text_size', 24) * 1.3
+    top = p['y'] + p['h'] / 2 - step * len(lines) / 2
+    for i, ln in enumerate(lines):
+        _one_line(d, {**p, 'text': ln, 'y': top + i * step, 'h': step}, color)
+readme_art.draw_text = draw_text
 
 rec = subprocess.run(['node', '--import', './test/mock/setup.mjs', os.path.join(HERE, 'guide_screens.mjs')],
                      cwd=WATCH, capture_output=True, text=True, check=True)

@@ -311,8 +311,20 @@ kbd { font: 700 15px Ubuntu; background: var(--tile); border: 1px solid var(--li
 .seq span.hot { background: var(--lime); border-color: var(--lime); color: var(--ink); }
 .seq i { font-style: normal; color: var(--muted); }
 .seq i.swap { color: var(--lime); }
+.ways.even { grid-template-columns: repeat(3, 1fr); }
+.flowcards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0 6px; }
+.flowcard { background: var(--tile); border: 1px solid var(--line); border-radius: 12px; padding: 16px 16px 12px; }
+.flowcard .pics { display: flex; gap: 10px; align-items: center; justify-content: center; height: 150px; margin: 10px 0 12px; }
+.flowcard .pics img { min-width: 0; max-height: 140px; max-width: 100%; filter: drop-shadow(0 10px 18px rgba(0,0,0,.6)); }
+.flowcard .pics img:first-child:not(:only-child) { max-width: 60%; }
+.flowcard .pics img:last-child:not(:only-child) { max-width: 36%; }
+.flowcard h3 { font: italic 900 22px/1 Barlow; text-transform: uppercase; margin: 0 0 6px; }
+.flowcard p { font-size: 15px; margin: 0 !important; }
+.flowcard .tag { font-size: 12px; }
+.shots.big { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+.shots.big img { max-width: 100%; }
 @media (max-width: 860px) {
-  .anatomy, .ways { grid-template-columns: 1fr; }
+  .anatomy, .ways, .ways.even, .flowcards { grid-template-columns: 1fr; }
   .anatomy .pic { max-width: 320px; }
   .buzz { grid-template-columns: 1fr 1fr; }
   .step dl { grid-template-columns: 1fr; gap: 2px; }

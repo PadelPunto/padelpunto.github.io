@@ -85,4 +85,25 @@ const all = snap(w)
 screens.options = { widgets: all, h: Math.max(...all.map((x) => (x.props.y || 0) + (x.props.h || 0))) + 40 }
 w.done()
 
+// Pairing with Panel, matching the tablet pictures (code PPP-7394, check number 27): the
+// explanation, the check number, the paired tablet, and the options with "Panel · 7394".
+w = new Watch()
+w.zos.language = 2
+Math.random = () => 0.19 // check number 10 + floor(0.19 * 90) = 27
+w.launch()
+w.tapAt(318, 372)
+w.press(T.panelButton)
+keep('pair-how', w)
+w.press(T.panelPair)
+w.zos.ble.advertise('PPP-7394+')
+for (let t = 0; t < 600; t += 50) w.tick(50)
+keep('pair-check', w)
+w.zos.ble.advertise('PPP-7394=27')
+w.flush()
+w.tick(3000) // the "Paired" toast goes away
+keep('pair-done', w)
+w.press(T.back)
+keep('pair-options', w)
+w.done()
+
 process.stdout.write(JSON.stringify(screens))

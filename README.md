@@ -8,7 +8,7 @@ The public website of Padel Punto, served by GitHub Pages at **padelpunto.github
 | `help/` | the guides: first steps, options explained (`scoring.html`), set up Panel, questions |
 | `css/site.css` | the styles shared by all pages |
 | `images/` | logo and screenshots of the watch app and Panel (`images/guide/` for the guides) |
-| `fonts/` | Barlow Condensed (OFL) and Ubuntu (Ubuntu Font Licence), with their licences |
+| `fonts/` | Barlow Condensed (OFL) and Ubuntu (Ubuntu Font Licence), as WOFF2 (converted losslessly from the original TTF), with their licences |
 | `tools/` | `guide_art.py` draws the extra watch pictures of the guides from the simulated watch of the watch-zepp repo (needs it next to this one as `../Uhr`) |
 | `panel/` | a copy of the Panel designs from `app-android` (`app/src/main/assets/designs`), shown as a live demo with `?demo&lang=en` |
 

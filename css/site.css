@@ -1,12 +1,12 @@
 /* Padel Punto website. Speaks the language of the Panel: narrow capitals (Barlow), dark rows,
    lime only for "live" and points, team colours for the two apps (green = watch, blue = tablet). */
-@font-face { font-family: Barlow; font-weight: 600; src: url(../fonts/BarlowCondensed-SemiBold.ttf); }
-@font-face { font-family: Barlow; font-weight: 800; src: url(../fonts/BarlowCondensed-ExtraBold.ttf); }
-@font-face { font-family: Barlow; font-weight: 900; src: url(../fonts/BarlowCondensed-Black.ttf); }
-@font-face { font-family: Barlow; font-weight: 800; font-style: italic; src: url(../fonts/BarlowCondensed-ExtraBoldItalic.ttf); }
-@font-face { font-family: Barlow; font-weight: 900; font-style: italic; src: url(../fonts/BarlowCondensed-BlackItalic.ttf); }
-@font-face { font-family: Ubuntu; font-weight: 500; src: url(../fonts/Ubuntu-Medium.ttf); }
-@font-face { font-family: Ubuntu; font-weight: 700; src: url(../fonts/Ubuntu-Bold.ttf); }
+@font-face { font-family: Barlow; font-weight: 600; src: url(../fonts/BarlowCondensed-SemiBold.woff2) format("woff2"); }
+@font-face { font-family: Barlow; font-weight: 800; src: url(../fonts/BarlowCondensed-ExtraBold.woff2) format("woff2"); }
+@font-face { font-family: Barlow; font-weight: 900; src: url(../fonts/BarlowCondensed-Black.woff2) format("woff2"); }
+@font-face { font-family: Barlow; font-weight: 800; font-style: italic; src: url(../fonts/BarlowCondensed-ExtraBoldItalic.woff2) format("woff2"); }
+@font-face { font-family: Barlow; font-weight: 900; font-style: italic; src: url(../fonts/BarlowCondensed-BlackItalic.woff2) format("woff2"); }
+@font-face { font-family: Ubuntu; font-weight: 500; src: url(../fonts/Ubuntu-Medium.woff2) format("woff2"); }
+@font-face { font-family: Ubuntu; font-weight: 700; src: url(../fonts/Ubuntu-Bold.woff2) format("woff2"); }
 :root { --lime: #d4f53c; --ink: #0b0d0f; --row: #1b1f23; --tile: #101316; --muted: #8b939b; --white: #f2f4f5;
   --green: #5ee08a; --blue: #6aa8ff; --line: rgba(255,255,255,.07); }
 * { box-sizing: border-box; }

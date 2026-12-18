@@ -91,13 +91,12 @@ screens.options.heads = Object.fromEntries(['secTeams', 'secMatch', 'secGeneral'
 w.done()
 
 // Pairing with Panel, matching the tablet pictures (code PPP-7394, check number 27): the
-// explanation, the check number, the paired tablet, and the options with "Panel · 7394".
+// explanation, the check number, the paired tablet, and the start screen with the lime Panel button.
 w = new Watch()
 w.zos.language = LANGUAGE
 Math.random = () => 0.19 // check number 10 + floor(0.19 * 90) = 27
 w.launch()
-w.tapAt(318, 372)
-w.press(T.panelButton)
+w.tapAt(342, 119) // the round Panel button right of the logo
 keep('pair-how', w)
 w.press(T.panelPair)
 w.zos.ble.advertise('PPP-7394+')
@@ -108,7 +107,7 @@ w.flush()
 w.tick(3000) // the "Paired" toast goes away
 keep('pair-done', w)
 w.press(T.back)
-keep('pair-options', w)
+keep('pair-start', w)
 w.done()
 
 process.stdout.write(JSON.stringify(screens))

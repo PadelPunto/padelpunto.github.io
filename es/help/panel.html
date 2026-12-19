@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configurar Panel – Padel Punto</title>
+<meta name="description" content="Instala Padel Punto Panel en una tableta Android y vincúlalo con tu reloj.">
+<link rel="icon" href="../../images/logo.svg">
+<link rel="stylesheet" href="../../css/site.css">
+<!-- alternates -->
+<link rel="alternate" hreflang="en" href="https://padelpunto.github.io/help/panel.html">
+<link rel="alternate" hreflang="de" href="https://padelpunto.github.io/de/help/panel.html">
+<link rel="alternate" hreflang="es" href="https://padelpunto.github.io/es/help/panel.html">
+<link rel="alternate" hreflang="fr" href="https://padelpunto.github.io/fr/help/panel.html">
+<link rel="alternate" hreflang="it" href="https://padelpunto.github.io/it/help/panel.html">
+<link rel="alternate" hreflang="x-default" href="https://padelpunto.github.io/help/panel.html">
+<!-- /alternates -->
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="wordmark" href="../index.html"><img src="../../images/logo.svg" alt="">Padel <b>Punto</b></a>
+    <nav><a href="../index.html#how">Cómo funciona</a><a href="../index.html#apps">Descargar</a><a href="../index.html#help">Ayuda</a><a href="../index.html#code">Código abierto</a><a class="feedback" href="../feedback.html">Feedback</a></nav>
+    <!-- languages --><details class="lang"><summary aria-label="Idioma">ES</summary><div><a href="../../help/panel.html" hreflang="en" lang="en">English</a><a href="../../de/help/panel.html" hreflang="de" lang="de">Deutsch</a><a href="../../es/help/panel.html" hreflang="es" lang="es" aria-current="true">Español</a><a href="../../fr/help/panel.html" hreflang="fr" lang="fr">Français</a><a href="../../it/help/panel.html" hreflang="it" lang="it">Italiano</a></div></details><script>document.addEventListener('click', (e) => { for (const d of document.querySelectorAll('details.lang[open]')) if (!d.contains(e.target)) d.open = false })</script><!-- /languages -->
+  </div>
+</header>
+
+<div class="guide-hero">
+  <div class="wrap">
+    <a class="back" href="../index.html#help">← Todas las guías</a><br>
+    <span class="tag">Tableta</span>
+    <h1>Configurar <span>Panel</span></h1>
+    <p>El marcador de tu reloj, en grande en una tableta en la pista. Se configura una vez y luego funciona solo.</p>
+    <nav class="toc" aria-label="En esta página"><a href="#need">Qué necesitas</a><a href="#install">Instalar</a><a href="#pair">Vincular</a><a href="#play">Jugar</a><a href="#designs">Diseños</a><a href="#unpair">Desvincular</a></nav>
+  </div>
+</div>
+
+<section class="guide" data-word="Tableta">
+  <div class="wrap">
+    <div class="step" id="need">
+      <div class="number">1</div>
+      <div><h2>Qué necesitas</h2>
+        <div class="ways even">
+          <div class="way" style="--color: var(--blue)"><span class="tag">Tableta</span><h3>Android 8+</h3><p>Cualquier tableta o móvil Android con Bluetooth. Cuanto más grande, mejor en la pista.</p></div>
+          <div class="way" style="--color: var(--green)"><span class="tag">Reloj</span><h3>Padel Punto 2.0+</h3><p>¿La tienda aún tiene una versión antigua? Descarga la 2.0 de las <a href="https://github.com/PadelPunto/watch-zepp/releases/latest">releases</a>.</p></div>
+          <div class="way"><span class="tag dim">Nada más</span><h3>Sin wifi</h3><p>Sin móvil, sin internet, sin cuenta: el reloj y la tableta hablan directamente por Bluetooth.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step" id="install">
+      <div class="number">2</div>
+      <div><h2>Instalar Panel</h2>
+        <ol><li>En la tableta, descarga <b>PadelPuntoPanel-….apk</b> de las <a href="https://github.com/PadelPunto/app-android/releases/latest">releases</a>.</li>
+        <li>Ábrelo; permite instalar desde esta fuente cuando Android lo pida.</li>
+        <li>Abre <b>Padel Punto Panel</b> y permite <b>Dispositivos cercanos</b> (Bluetooth).</li></ol>
+        <p class="note">Las actualizaciones se instalan sobre la versión anterior y mantienen la vinculación.</p>
+      </div>
+      <figure class="wide"><img src="../../images/guide/home.png" alt="La pantalla de inicio de Panel: tres pasos" loading="lazy"></figure>
+    </div>
+
+    <div class="step" id="pair">
+      <div class="number">3</div>
+      <div><h2>Vincular, una vez</h2>
+        <p class="lead">Cuatro toques, y se conocen para siempre.</p>
+        <div class="flowcards">
+          <div class="flowcard"><span class="tag" style="--color: var(--blue)">A · Tableta</span>
+            <div class="pics"><img src="../../images/guide/home.png" alt="Panel: Vincular reloj" loading="lazy"></div>
+            <h3>Vincular reloj</h3><p>Tócalo en la tableta. Espera al reloj.</p></div>
+          <div class="flowcard"><span class="tag" style="--color: var(--green)">B · Reloj</span>
+            <div class="pics"><img src="../../images/es/guide/pair-how.png" alt="El reloj: Vincular" loading="lazy"></div>
+            <h3>Vincular panel → Vincular</h3><p>En las <b>Opciones</b>, el botón gris de arriba del todo.</p></div>
+          <div class="flowcard"><span class="tag">C · Los dos</span>
+            <div class="pics"><img src="../../images/guide/check.png" alt="La tableta muestra 27" loading="lazy"><img src="../../images/es/guide/pair-check.png" alt="El reloj muestra 27" loading="lazy"></div>
+            <h3>¿El mismo número?</h3><p>Si los dos muestran el mismo número, toca <b>Sí</b> en la tableta.</p></div>
+          <div class="flowcard"><span class="tag" style="--color: var(--green)">D · Listo</span>
+            <div class="pics"><img src="../../images/es/guide/pair-options.png" alt="Las opciones: Panel · 7394 en lima" loading="lazy"></div>
+            <h3>Vinculado</h3><p>El botón ahora pone <b>Panel · 7394</b> en lima: el código de tu tableta.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step" id="play">
+      <div class="number">4</div>
+      <div><h2>Jugar</h2>
+        <p class="lead">Empieza un partido en el reloj como siempre. <b>Se conecta solo</b>, y la tableta muestra puntos, juegos, sets, saque y el tiempo, en directo.</p>
+        <p class="note"><b>El reloj manda.</b> Si la tableta se queda sin batería o pierde la conexión, el reloj sigue contando y pone al día la tableta en cuanto vuelve.</p>
+      </div>
+      <figure class="wide"><img src="../../images/guide/arena.png" alt="El diseño Arena en la tableta" loading="lazy"></figure>
+    </div>
+
+    <div class="step" id="designs">
+      <div class="number">5</div>
+      <div><h2>Elige un diseño</h2>
+        <p>Toca la pantalla de la tableta y luego <b>Diseño</b>. La tableta recuerda tu elección.</p>
+        <div class="shots big">
+          <figure><img src="../../images/guide/arena.png" alt="Diseño Arena" loading="lazy"><figcaption>Arena<span>Un marcador estilo TV: sets, juegos y puntos en filas.</span></figcaption></figure>
+          <figure><img src="../../images/guide/court.png" alt="Diseño Court" loading="lazy"><figcaption>Court<span>Dos mitades de pista en los colores de los equipos, puntos enormes.</span></figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="step" id="unpair">
+      <div class="number">6</div>
+      <div><h2>Vincular de nuevo o desvincular</h2>
+        <ul><li><b>En el reloj:</b> Opciones → <b>Panel · 7394</b>. Ahí puedes <b>Vincular de nuevo</b> (una tableta nueva) o <b>Desvincular</b>.</li>
+        <li><b>En la tableta:</b> usa la barra de la parte de abajo de la pantalla.</li></ul>
+        <p>Sin un Panel vinculado, el reloj no envía nada en absoluto.</p>
+      </div>
+      <figure><img src="../../images/es/guide/pair-done.png" alt="El reloj: vinculado con PPP-7394" loading="lazy"></figure>
+    </div>
+    <div class="next"><a href="scoring.html"><span class="label">← Atrás</span><b>Opciones explicadas</b></a><a class="later" href="faq.html"><span class="label">Siguiente →</span><b>Preguntas</b></a></div>
+  </div>
+</section>
+
+<section id="help" data-word="Ayuda">
+  <div class="wrap">
+    <div class="section-head"><span class="num">?</span><h2>Más ayuda</h2><span class="tag dim">Guías</span></div>
+    <div class="help"><a href="first-steps.html"><span class="tag dim">Inicio</span><h3>Primeros pasos</h3><p>Instalar la app, botones, sorteo, pantalla del partido.</p></a><a href="scoring.html"><span class="tag dim">Reglas</span><h3>Opciones explicadas</h3><p>Cada regla y ajuste, y lo que significa.</p></a><a href="panel.html" class="current" aria-current="page"><span class="tag dim">Tableta</span><h3>Configurar Panel</h3><p>Instálalo y vincúlalo con tu reloj.</p></a><a href="faq.html"><span class="tag dim">FAQ</span><h3>Preguntas</h3><p>Cuando algo no funciona.</p></a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="signoff" aria-hidden="true">Padel Punto</div>
+  <div class="bar"><div class="wrap">
+    <a class="wordmark" href="../index.html"><img src="../../images/logo.svg" alt="">Padel <b>Punto</b></a>
+    <nav class="links"><a href="../index.html#help">Guías</a><a href="../feedback.html">Feedback</a><a href="../privacy.html">Privacidad</a><a href="https://github.com/PadelPunto">GitHub</a></nav>
+    <span>Hecho por el PP-Team</span>
+  </div></div>
+</footer>
+</body>
+</html>

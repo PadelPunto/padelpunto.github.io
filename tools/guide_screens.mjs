@@ -2,19 +2,22 @@
 // (test/mock/watch.mjs): special moments of a match (Golden Point, Star Point, tiebreak, set won,
 // match won, end confirmation), history, court time and the whole options page.
 // Output: { name: { widgets, h } } as JSON on stdout; h is the height of a scrolled page.
-// Usage (from the watch-zepp folder): node --import ./test/mock/setup.mjs <website>/tools/guide_screens.mjs
-// tools/guide_art.py runs this itself.
-import { Watch } from '../../Uhr/test/mock/watch.mjs'
-import { STRINGS } from '../../Uhr/locales/index.js'
+// Usage (from the watch-zepp folder): node --import ./test/mock/setup.mjs <website>/tools/guide_screens.mjs [en|de|es|fr|it]
+// tools/guide_art.py runs this itself. PP_WATCH: another copy of the watch repo (default ../Uhr).
+const WATCH = process.env.PP_WATCH || new URL('../../Uhr', import.meta.url).pathname
+const { Watch } = await import(WATCH + '/test/mock/watch.mjs')
+const { STRINGS } = await import(WATCH + '/locales/index.js')
 
-const T = STRINGS.en
+const LANG = process.argv[2] || 'en'
+const T = STRINGS[LANG]
+const LANGUAGE = { en: 2, es: 3, fr: 6, de: 7, it: 10 }[LANG] // Zepp OS language codes
 const screens = {}
 const snap = (w) => JSON.parse(JSON.stringify(w.visible().map(({ type, props }) => ({ type, props }))))
 
-// A fresh watch in English with these options, in a new match that the own team serves.
+// A fresh watch in the language with these options, in a new match that the own team serves.
 function match(cfg = {}) {
   const w = new Watch()
-  w.zos.language = 2
+  w.zos.language = LANGUAGE
   w.files.set('cfg.json', JSON.stringify(cfg))
   w.launch()
   w.press(T.newGame)
@@ -78,17 +81,19 @@ keep('court-time', w), w.done()
 
 // The whole options page (it scrolls): every widget at its page position.
 w = new Watch()
-w.zos.language = 2
+w.zos.language = LANGUAGE
 w.launch()
 w.tapAt(318, 372)
 const all = snap(w)
 screens.options = { widgets: all, h: Math.max(...all.map((x) => (x.props.y || 0) + (x.props.h || 0))) + 40 }
+// The group headings as the watch shows them, for cutting the page into parts.
+screens.options.heads = Object.fromEntries(['secTeams', 'secMatch', 'secGeneral'].map((k) => [k, T[k].toUpperCase()]))
 w.done()
 
 // Pairing with Panel, matching the tablet pictures (code PPP-7394, check number 27): the
 // explanation, the check number, the paired tablet, and the options with "Panel · 7394".
 w = new Watch()
-w.zos.language = 2
+w.zos.language = LANGUAGE
 Math.random = () => 0.19 // check number 10 + floor(0.19 * 90) = 27
 w.launch()
 w.tapAt(318, 372)

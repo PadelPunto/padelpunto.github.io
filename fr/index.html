@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Padel Punto – comptez sur votre montre, voyez le score en grand au bord du terrain</title>
+<meta name="description" content="Padel Punto tient le score de padel sur votre montre Amazfit et l’affiche en direct sur une tablette au bord du terrain. Gratuit et open source.">
+<link rel="icon" href="../images/logo.svg">
+<link rel="stylesheet" href="../css/site.css">
+<!-- alternates -->
+<link rel="alternate" hreflang="en" href="https://padelpunto.github.io/index.html">
+<link rel="alternate" hreflang="de" href="https://padelpunto.github.io/de/index.html">
+<link rel="alternate" hreflang="es" href="https://padelpunto.github.io/es/index.html">
+<link rel="alternate" hreflang="fr" href="https://padelpunto.github.io/fr/index.html">
+<link rel="alternate" hreflang="it" href="https://padelpunto.github.io/it/index.html">
+<link rel="alternate" hreflang="x-default" href="https://padelpunto.github.io/index.html">
+<!-- /alternates -->
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="wordmark" href="#"><img src="../images/logo.svg" alt="">Padel <b>Punto</b></a>
+    <nav><a href="#how">Comment ça marche</a><a href="#apps">Obtenir</a><a href="#help">Aide</a><a href="#code">Open source</a><a class="feedback" href="feedback.html">Feedback</a></nav>
+    <!-- languages --><details class="lang"><summary aria-label="Langue">FR</summary><div><a href="../index.html" hreflang="en" lang="en">English</a><a href="../de/index.html" hreflang="de" lang="de">Deutsch</a><a href="../es/index.html" hreflang="es" lang="es">Español</a><a href="../fr/index.html" hreflang="fr" lang="fr" aria-current="true">Français</a><a href="../it/index.html" hreflang="it" lang="it">Italiano</a></div></details><script>document.addEventListener('click', (e) => { for (const d of document.querySelectorAll('details.lang[open]')) if (!d.contains(e.target)) d.open = false })</script><!-- /languages -->
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="live">En direct au bord du terrain</span>
+    <h1>Fini le « attends,<br><span>on en est où ? »</span></h1>
+    <p>Comptez sur votre montre, voyez le score en grand au bord du terrain.</p>
+    <div class="buttons">
+      <a class="button primary" href="#apps">Obtenir Padel Punto</a>
+      <a class="button" href="#how">Comment ça marche</a>
+    </div>
+    <div class="stage">
+      <div class="backdrop" aria-hidden="true">Punto</div>
+      <div class="duo">
+        <svg class="band" viewBox="0 0 6000 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs><linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="3150" x2="5400" y1="0" y2="0">
+            <stop offset="0" stop-color="#d4f53c" stop-opacity="0"/><stop offset=".45" stop-color="#d4f53c" stop-opacity=".7"/>
+            <stop offset="1" stop-color="#d4f53c" stop-opacity="0"/></linearGradient>
+            <filter id="glow" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="30"/></filter></defs>
+          <polygon points="0,527 6000,-103 6000,93 0,723" fill="#d4f53c" opacity=".3" filter="url(#glow)"/>
+          <polygon points="0,527 6000,-103 6000,93 0,723" fill="#d4f53c"/>
+          <g fill="url(#fade)">
+            <polygon points="3000,170 6000,-145 6000,-139 3000,176"/>
+            <polygon points="3000,200 6000,-115 6000,-109 3000,206"/>
+            <polygon points="3000,230 6000,-85 6000,-79 3000,236"/>
+            <polygon points="3000,260 6000,-55 6000,-49 3000,266"/>
+          </g>
+        </svg>
+        <img class="watch" src="../images/fr/match.png" alt="Padel Punto sur la montre">
+        <div class="link" aria-hidden="true"><span class="bt"><svg viewBox="0 0 13 16"><path d="M1.5 4.5l9 7-4.5 3.5V1l4.5 3.5-9 7"/></svg><span>Bluetooth</span></span><span class="flow"><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="tablet"><div class="demo"><iframe src="../panel/arena.html?demo&amp;lang=fr" title="Padel Punto Panel, démo en direct" loading="lazy" tabindex="-1"></iframe></div></div>
+      </div>
+      <div class="captions">
+        <div class="caption" style="--color: var(--green)"><span class="tag">Padel Punto</span><b><span class="who">La montre </span>compte.</b></div>
+        <span></span>
+        <div class="caption" style="--color: var(--blue)"><span class="tag">Padel Punto Panel</span><b><span class="who">La tablette </span>affiche.</b></div>
+      </div>
+      <div class="stage-chips"><span class="chip">Une touche par point</span><span class="chip">Sans téléphone</span><span class="chip">Sans internet</span><span class="chip">Gratuit</span></div>
+    </div>
+  </div>
+</div>
+<section id="how" data-word="Jouer">
+  <div class="wrap">
+    <div class="section-head"><span class="num">01</span><h2>Comment ça marche</h2><span class="tag dim">3 étapes</span></div>
+    <div class="row"><div class="number">1</div><div><h3>Touchez votre côté</h3><p>Une touche par point sur de grandes cartes d’équipe, lisibles en plein soleil.</p></div><span class="tag dim">Montre</span></div>
+    <div class="row"><div class="number">2</div><div><h3>Écoutez le score</h3><p>La montre l’annonce à voix haute après chaque point, hors ligne.</p></div><span class="tag dim">Montre</span></div>
+    <div class="row"><div class="number">3</div><div><h3>Tout le monde le voit</h3><p>Par Bluetooth sur une tablette au bord du terrain, en grand et en direct. Sans téléphone, sans internet.</p></div><span class="tag dim">Tablette</span></div>
+  </div>
+</section>
+
+<section id="apps" data-word="Gratuit">
+  <div class="wrap">
+    <div class="section-head"><span class="num">02</span><h2>Obtenir</h2><span class="tag dim">Les deux gratuites</span></div>
+    <div class="apps">
+      <article class="app" style="--color: var(--green)">
+        <span class="tag">Pour votre montre</span>
+        <h3>Padel Punto</h3>
+        <p class="devices">Amazfit Bip 6 · Active 2 (Square) · Bip Max</p>
+        <div class="media"><img src="../images/fr/match.png" alt="Écran de match"><img src="../images/fr/serve-spin.webp" alt="Qui sert en premier ?"></div>
+        <ul>
+          <li><span><b>Une touche par point</b> sur de grandes cartes d’équipe</span></li>
+          <li><span><b>Le score à voix haute</b> après chaque point</span></li>
+          <li><span><b>Vos règles :</b> Avantage, Golden Point ou Star Point</span></li>
+          <li><span><b>En toute autonomie :</b> sans téléphone, sans compte</span></li>
+        </ul>
+        <p class="note"><b>La version 2.0 avec Panel est en cours de validation chez Zepp.</b> En attendant, la boutique propose encore la 1.8, sans Panel. Vous la voulez tout de suite ? <a href="https://github.com/PadelPunto/watch-zepp/releases/latest">Téléchargez la 2.0 sur GitHub</a>.</p>
+        <div class="buttons"><a class="button primary" href="https://github.com/PadelPunto/watch-zepp#-get-it-on-your-watch">Zepp App Store</a></div>
+      </article>
+      <article class="app" style="--color: var(--blue)">
+        <span class="tag">Pour la tablette</span>
+        <h3>Padel Punto Panel</h3>
+        <p class="devices">Android 8 ou plus récent · avec Padel Punto 2.0.0 sur la montre</p>
+        <div class="media panel"><div class="demo"><iframe src="../panel/court.html?demo&amp;lang=fr" title="Panel, design Court" loading="lazy" tabindex="-1"></iframe></div></div>
+        <ul>
+          <li><span><b>Tout le monde voit le score,</b> en grand et en direct</span></li>
+          <li><span><b>Deux designs :</b> Arena et Court</span></li>
+          <li><span><b>Associez une fois,</b> ensuite il se connecte tout seul</span></li>
+          <li><span><b>La montre reste le chef</b></span></li>
+        </ul>
+        <div class="buttons"><a class="button primary" href="https://github.com/PadelPunto/app-android/releases/latest">Télécharger pour Android</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="help" data-word="Aide">
+  <div class="wrap">
+    <div class="section-head"><span class="num">03</span><h2>Aide</h2><span class="tag dim">Guides</span></div>
+    <div class="help">
+      <a href="help/first-steps.html"><span class="tag dim">Démarrer</span><h3>Premiers pas</h3><p>Installer l’app, boutons, tirage au sort, écran de match.</p></a>
+      <a href="help/scoring.html"><span class="tag dim">Règles</span><h3>Les options expliquées</h3><p>Chaque règle et chaque réglage, et ce qu’ils signifient.</p></a>
+      <a href="help/panel.html"><span class="tag dim">Tablette</span><h3>Installer Panel</h3><p>L’installer et l’associer à votre montre.</p></a>
+      <a href="help/faq.html"><span class="tag dim">FAQ</span><h3>Questions</h3><p>Quand quelque chose ne marche pas.</p></a>
+    </div>
+  </div>
+</section>
+
+<section id="code" data-word="Code">
+  <div class="wrap">
+    <div class="section-head"><span class="num">04</span><h2>Open source</h2><span class="tag dim">GPL-3.0</span></div>
+    <div class="open-source">
+      <p><b>Pas de pub. Pas de compte. Pas de pistage.</b>Tout le code est sur GitHub. Tous les appareils parlent le même protocole Bluetooth, d’autres montres peuvent donc suivre.</p>
+      <div>
+        <a class="repo" href="https://github.com/PadelPunto/watch-zepp">watch-zepp <span>l’app de la montre</span></a>
+        <a class="repo" href="https://github.com/PadelPunto/app-android">app-android <span>Panel pour Android</span></a>
+        <a class="repo" href="https://github.com/PadelPunto/protocol">protocol <span>protocole Bluetooth</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="signoff" aria-hidden="true">Padel Punto</div>
+  <div class="bar"><div class="wrap">
+    <a class="wordmark" href="#"><img src="../images/logo.svg" alt="">Padel <b>Punto</b></a>
+    <nav class="links"><a href="index.html#help">Guides</a><a href="feedback.html">Feedback</a><a href="privacy.html">Confidentialité</a><a href="https://github.com/PadelPunto">GitHub</a></nav>
+    <span>Fait par la PP-Team</span>
+  </div></div>
+</footer>
+<script>
+// Scale each live demo from its real tablet size down to the width of its frame.
+const DEMO_WIDTH = 1280
+const fit = (frame) => { frame.querySelector('iframe').style.transform = `scale(${frame.clientWidth / DEMO_WIDTH})` }
+const observer = new ResizeObserver((entries) => entries.forEach((e) => fit(e.target)))
+document.querySelectorAll('.demo').forEach((frame) => { fit(frame); observer.observe(frame) })
+</script>
+</body>
+</html>

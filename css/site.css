@@ -30,6 +30,21 @@ header nav { margin-left: auto; display: flex; gap: 8px; }
 header nav a { text-decoration: none; font: 800 15px Barlow; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
   padding: 6px 12px; border-radius: 6px; }
 header nav a:hover { background: var(--row); color: var(--white); }
+/* Language menu (tools/i18n.py writes it): the code of the page's language, the languages of the
+   watch app below it. Stays visible on phones. */
+header .lang { position: relative; flex: none; }
+header .lang summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; padding: 6px 10px;
+  border-radius: 6px; font: 800 15px Barlow; letter-spacing: .12em; color: var(--muted); }
+header .lang summary::-webkit-details-marker { display: none; }
+header .lang summary::after { content: ""; width: 7px; height: 7px; margin-top: -4px; border: solid currentColor;
+  border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .15s; }
+header .lang[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
+header .lang summary:hover, header .lang[open] summary { background: var(--row); color: var(--white); }
+header .lang div { position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; display: grid; min-width: 160px; padding: 6px;
+  background: var(--row); border: 1px solid rgba(255,255,255,.1); border-radius: 10px; box-shadow: 0 12px 32px rgba(0,0,0,.5); }
+header .lang div a { text-decoration: none; padding: 8px 12px; border-radius: 6px; font: 500 16px Ubuntu; color: #c9cfd4; }
+header .lang div a:hover { background: var(--tile); color: var(--white); }
+header .lang div a[aria-current] { color: var(--lime); }
 
 /* Look: old sports-shoe ads. Italic capitals, slanted shapes, a diagonal lime band with speed lines,
    huge outlined words in the back. Slanted shapes are skewed pseudo elements or SVG, never skewed text,

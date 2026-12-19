@@ -7,6 +7,23 @@
 <meta name="description" content="Padel Punto keeps the padel score on your Amazfit watch and shows it live on a tablet at the court. Free and open source.">
 <link rel="icon" href="images/logo.svg">
 <link rel="stylesheet" href="css/site.css">
+<!-- alternates -->
+<link rel="alternate" hreflang="en" href="https://padelpunto.github.io/index.html">
+<link rel="alternate" hreflang="de" href="https://padelpunto.github.io/de/index.html">
+<link rel="alternate" hreflang="es" href="https://padelpunto.github.io/es/index.html">
+<link rel="alternate" hreflang="fr" href="https://padelpunto.github.io/fr/index.html">
+<link rel="alternate" hreflang="it" href="https://padelpunto.github.io/it/index.html">
+<link rel="alternate" hreflang="x-default" href="https://padelpunto.github.io/index.html">
+<!-- /alternates -->
+<!-- suggest --><script>
+// Coming from outside (the store, a search) with a browser in German, Spanish, French or Italian:
+// show that version. A link from this site (English picked in the menu) stays here. No storage.
+(() => {
+  if (location.hash || document.referrer.startsWith(location.origin)) return
+  const lang = String((navigator.languages && navigator.languages[0]) || navigator.language || '').slice(0, 2).toLowerCase()
+  if (['de', 'es', 'fr', 'it'].includes(lang)) location.replace(lang + '/')
+})()
+</script><!-- /suggest -->
 </head>
 <body>
 
@@ -14,6 +31,7 @@
   <div class="wrap">
     <a class="wordmark" href="#"><img src="images/logo.svg" alt="">Padel <b>Punto</b></a>
     <nav><a href="#how">How it works</a><a href="#apps">Get it</a><a href="#help">Help</a><a href="#code">Open source</a><a class="feedback" href="feedback.html">Feedback</a></nav>
+    <!-- languages --><details class="lang"><summary aria-label="Language">EN</summary><div><a href="index.html" hreflang="en" lang="en" aria-current="true">English</a><a href="de/index.html" hreflang="de" lang="de">Deutsch</a><a href="es/index.html" hreflang="es" lang="es">Español</a><a href="fr/index.html" hreflang="fr" lang="fr">Français</a><a href="it/index.html" hreflang="it" lang="it">Italiano</a></div></details><script>document.addEventListener('click', (e) => { for (const d of document.querySelectorAll('details.lang[open]')) if (!d.contains(e.target)) d.open = false })</script><!-- /languages -->
   </div>
 </header>
 

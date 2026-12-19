@@ -7,6 +7,14 @@
 <meta name="description" content="Found a bug or have an idea for Padel Punto? Tell us.">
 <link rel="icon" href="images/logo.svg">
 <link rel="stylesheet" href="css/site.css">
+<!-- alternates -->
+<link rel="alternate" hreflang="en" href="https://padelpunto.github.io/feedback.html">
+<link rel="alternate" hreflang="de" href="https://padelpunto.github.io/de/feedback.html">
+<link rel="alternate" hreflang="es" href="https://padelpunto.github.io/es/feedback.html">
+<link rel="alternate" hreflang="fr" href="https://padelpunto.github.io/fr/feedback.html">
+<link rel="alternate" hreflang="it" href="https://padelpunto.github.io/it/feedback.html">
+<link rel="alternate" hreflang="x-default" href="https://padelpunto.github.io/feedback.html">
+<!-- /alternates -->
 <!-- Spam protection: ALTCHA proof of work, served by the form service (no cookies, no third-party captcha). -->
 <script async defer src="https://api.formdall.de/api/v1/altcha/widget.js" type="module"></script>
 </head>
@@ -15,6 +23,7 @@
   <div class="wrap">
     <a class="wordmark" href="index.html"><img src="images/logo.svg" alt="">Padel <b>Punto</b></a>
     <nav><a href="index.html#how">How it works</a><a href="index.html#apps">Get it</a><a href="index.html#help">Help</a><a href="index.html#code">Open source</a><a class="feedback" href="feedback.html" aria-current="page">Feedback</a></nav>
+    <!-- languages --><details class="lang"><summary aria-label="Language">EN</summary><div><a href="feedback.html" hreflang="en" lang="en" aria-current="true">English</a><a href="de/feedback.html" hreflang="de" lang="de">Deutsch</a><a href="es/feedback.html" hreflang="es" lang="es">Español</a><a href="fr/feedback.html" hreflang="fr" lang="fr">Français</a><a href="it/feedback.html" hreflang="it" lang="it">Italiano</a></div></details><script>document.addEventListener('click', (e) => { for (const d of document.querySelectorAll('details.lang[open]')) if (!d.contains(e.target)) d.open = false })</script><!-- /languages -->
   </div>
 </header>
 
@@ -31,7 +40,8 @@
   <div class="wrap feedback-layout">
     <!-- The form service (Formdall, Germany) answers fetch() with JSON, so the page shows its own
          thank-you. The last part of the action is the key of our form in the Formdall dashboard. -->
-    <form class="form" id="feedback" action="https://api.formdall.de/api/v1/f/B7t9fmdahuiZ39TKGj7xge1TLT1JpbZYu178VWwd" method="post">
+    <form class="form" id="feedback" data-msg-sending="Sending …" data-msg-spam="The spam check did not pass. Please tick it again and send." data-msg-error="That did not work. Please try again in a moment." data-msg-offline="No connection. Please check your internet and try again." action="https://api.formdall.de/api/v1/f/B7t9fmdahuiZ39TKGj7xge1TLT1JpbZYu178VWwd" method="post">
+      <input type="hidden" name="language" value="en">
       <fieldset>
         <legend>What is it?</legend>
         <div class="choices">
@@ -91,6 +101,7 @@
 </footer>
 <script>
 // Sends the form in the background and shows our own thank-you (the service answers with JSON).
+// The messages come from the form's data-msg-* attributes, so tools/i18n.py translates them.
 const form = document.getElementById('feedback')
 const status = form.querySelector('.status')
 const button = form.querySelector('button')
@@ -98,7 +109,7 @@ form.addEventListener('submit', async (event) => {
   event.preventDefault()
   button.disabled = true
   status.className = 'status'
-  status.textContent = 'Sending …'
+  status.textContent = form.dataset.msgSending
   try {
     const response = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) })
     const answer = await response.json().catch(() => ({}))
@@ -108,11 +119,9 @@ form.addEventListener('submit', async (event) => {
       window.scrollTo({ top: 0, behavior: 'smooth' })
       return
     }
-    status.textContent = answer.error === 'captcha_failed'
-      ? 'The spam check did not pass. Please tick it again and send.'
-      : 'That did not work. Please try again in a moment.'
+    status.textContent = answer.error === 'captcha_failed' ? form.dataset.msgSpam : form.dataset.msgError
   } catch {
-    status.textContent = 'No connection. Please check your internet and try again.'
+    status.textContent = form.dataset.msgOffline
   }
   status.className = 'status error'
   button.disabled = false

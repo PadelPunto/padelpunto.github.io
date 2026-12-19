@@ -361,6 +361,11 @@ kbd { font: 700 15px Ubuntu; background: var(--tile); border: 1px solid var(--li
 .field input::placeholder, .field textarea::placeholder { color: #5d656d; }
 .field input:focus, .field textarea:focus { outline: none; border-color: var(--lime); box-shadow: 0 0 0 3px rgba(212,245,60,.15); }
 .form:not(:has(#kind-bug:checked)) .only-bug { display: none; }
+altcha-widget { display: block; margin: 0 0 22px; --altcha-max-width: 100%; --altcha-border-radius: 10px; --altcha-border-width: 1px;
+  --altcha-color-base: #101316; --altcha-color-base-content: #c9cfd4; --altcha-border-color: rgba(255,255,255,.12);
+  --altcha-color-neutral: #3a4148; --altcha-color-neutral-content: #f2f4f5; --altcha-color-primary: #d4f53c;
+  --altcha-color-primary-content: #0b0d0f; --altcha-color-success: #5ee08a; --altcha-color-success-content: #0b0d0f;
+  --altcha-color-error: #ff7a6b; --altcha-color-error-content: #0b0d0f; }
 .send { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
 button.button { border: 0; background: none; cursor: pointer; }
 button.button:disabled { opacity: .5; cursor: wait; }

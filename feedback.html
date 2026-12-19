@@ -7,6 +7,8 @@
 <meta name="description" content="Found a bug or have an idea for Padel Punto? Tell us.">
 <link rel="icon" href="images/logo.svg">
 <link rel="stylesheet" href="css/site.css">
+<!-- Spam protection: ALTCHA proof of work, served by the form service (no cookies, no third-party captcha). -->
+<script async defer src="https://api.formdall.de/api/v1/altcha/widget.js" type="module"></script>
 </head>
 <body>
 <header>
@@ -27,9 +29,9 @@
 
 <section class="guide" data-word="Feedback">
   <div class="wrap feedback-layout">
-    <!-- The form service is not chosen yet: FORM_URL is its endpoint, and it must answer fetch()
-         with JSON so the page can show its own thank-you. Its spam check goes in above the button. -->
-    <form class="form" id="feedback" action="FORM_URL" method="post">
+    <!-- The form service (Formdall, Germany) answers fetch() with JSON, so the page shows its own
+         thank-you. The last part of the action is the key of our form in the Formdall dashboard. -->
+    <form class="form" id="feedback" action="https://api.formdall.de/api/v1/f/B7t9fmdahuiZ39TKGj7xge1TLT1JpbZYu178VWwd" method="post">
       <fieldset>
         <legend>What is it?</legend>
         <div class="choices">
@@ -56,6 +58,7 @@
       <label class="field">Email <span>optional, only if you want an answer</span>
         <input type="email" name="email" maxlength="200" autocomplete="email" placeholder="you@example.com">
       </label>
+      <altcha-widget challenge="https://api.formdall.de/api/v1/altcha/challenge" name="altcha"></altcha-widget>
       <div class="send">
         <button class="button primary" type="submit">Send</button>
         <p class="status" role="status" aria-live="polite"></p>
@@ -73,7 +76,7 @@
       <div class="way"><span class="tag dim">Faster</span><h3>Check the FAQ</h3><p>Many questions are answered in <a href="help/faq.html">Questions</a>.</p></div>
       <div class="way"><span class="tag dim">Bug report</span><h3>Add diagnostics</h3><p>On the watch: Options → About Padel Punto, tap the logo 5 times quickly. Write down the model, firmware and any errors it shows.</p></div>
       <div class="way"><span class="tag dim">GitHub</span><h3>Prefer issues?</h3><p>Open one for the <a href="https://github.com/PadelPunto/watch-zepp/issues">watch app</a> or <a href="https://github.com/PadelPunto/app-android/issues">Panel</a>.</p></div>
-      <p class="privacy"><b>Privacy:</b> your message goes to our form service and from there to us. No cookies, no tracking. Your email is only used to answer you. <a href="privacy.html">More on privacy</a>.</p>
+      <p class="privacy"><b>Privacy:</b> your message goes to our form service Formdall (servers in Germany) and from there to us. Formdall deletes it after 14 days. No cookies, no tracking. Your email is only used to answer you. <a href="privacy.html">More on privacy</a>.</p>
     </aside>
   </div>
 </section>
@@ -105,7 +108,9 @@ form.addEventListener('submit', async (event) => {
       window.scrollTo({ top: 0, behavior: 'smooth' })
       return
     }
-    status.textContent = 'That did not work. Please try again in a moment.'
+    status.textContent = answer.error === 'captcha_failed'
+      ? 'The spam check did not pass. Please tick it again and send.'
+      : 'That did not work. Please try again in a moment.'
   } catch {
     status.textContent = 'No connection. Please check your internet and try again.'
   }

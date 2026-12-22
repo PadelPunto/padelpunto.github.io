@@ -89,8 +89,8 @@ h1, h2, h3, .button, .tag { font-style: italic; }
 .photo .device { display: block; width: 100%; height: 100%; filter: drop-shadow(0 26px 30px rgba(0,0,0,.55)); }
 .photo-watch { aspect-ratio: 502 / 546; }
 .photo-watch .frame { left: -9.2%; width: 115.9%; aspect-ratio: 700 / 1080; }
-.photo-watch .screen { position: absolute; left: 49.6%; top: 49.3%; width: 66.6%; height: auto; border-radius: 15% / 13%;
-  transform: translate(-50%, -50%) rotate(-5.9deg); mix-blend-mode: screen; }
+.photo-watch .screen { position: absolute; left: 49.8%; top: 49.2%; width: 67.5%; height: auto; border-radius: 15% / 13%;
+  transform: translate(-50%, -50%) rotate(-5.6deg); mix-blend-mode: screen; }
 .photo-tablet { aspect-ratio: 556 / 348; }
 .photo-tablet .frame { left: -3.2%; width: 107.55%; aspect-ratio: 1130 / 750; }
 .photo-tablet .demo { position: absolute; left: 49.56%; top: 50%; width: 85.3%; aspect-ratio: 963 / 569; border-radius: 1.2%;

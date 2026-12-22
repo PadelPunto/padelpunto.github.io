@@ -409,7 +409,7 @@
  "Rule changes made while a match is open count from the <b>next</b> match.": "Le modifiche alle regole fatte con una partita aperta valgono dalla partita <b>successiva</b>.",
  "Panel doesn’t show the score": "Panel non mostra il punteggio",
  "Check these, in this order:": "Controlla questi punti, in quest’ordine:",
- "Is Padel Punto <b>2.0 or newer</b> on the watch? The store can be a version behind; 2.0 is in the <a href=\"https://github.com/PadelPunto/watch-zepp/releases/latest\">releases</a>.": "Sull’orologio c’è Padel Punto <b>2.0 o successivo</b>? Lo store può essere indietro di una versione; la 2.0 è nelle <a href=\"https://github.com/PadelPunto/watch-zepp/releases/latest\">release</a>.",
+ "Is Padel Punto <b>2.0 or newer</b> on the watch? If not, update it in the Zepp App Store.": "Sull’orologio c’è Padel Punto <b>2.0 o successivo</b>? Se no, aggiornalo nello Zepp App Store.",
  "Are watch and tablet <b>paired</b>? In the watch options the top button reads <b>Panel · </b> and a code, in lime.": "Orologio e tablet sono <b>associati</b>? Nelle opzioni dell’orologio il pulsante in cima mostra <b>Panel · </b> e un codice, in lime.",
  "Is <b>Bluetooth</b> on at the tablet, and Panel open?": "Il <b>Bluetooth</b> è attivo sul tablet, e Panel è aperto?",
  "Start a <b>new match</b> on the watch: it connects at the start of a match.": "Avvia una <b>nuova partita</b> sull’orologio: si collega all’inizio di una partita.",

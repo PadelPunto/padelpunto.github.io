@@ -37,8 +37,8 @@ const TEXTS = {
     set: 'SATZ {n}', end: 'ENDE', setsEnd: 'SÄTZE · ENDE', team: 'TEAM', sets: 'SÄTZE', games: 'SPIELE', points: 'PUNKTE', serve: 'AUFSCHLAG',
     watchOn: '{w} verbunden', watchOff: '{w} nicht verbunden', noWatch: 'Keine Uhr gekoppelt',
     pairAsk: 'ZEIGT DIE UHR DIESE ZAHL?', pairTitle: 'UHR KOPPELN', pairAskHow: 'Gleiche Zahl auf der Uhr? Dann „Passt“ – sonst „Nein“',
-    pairWait: 'Einen Moment …', pairHow: 'Auf der Uhr in Padel Punto Optionen › „Panel koppeln“, dann „Koppeln“', pairLeft: 'noch {n} s',
-    step1: 'Uhr koppeln', step1How: 'Einmalig: Knopf tippen, dann auf der Uhr Optionen › „Panel koppeln“', step1Done: '{w} ist gekoppelt',
+    pairWait: 'Einen Moment …', pairHow: 'Auf der Uhr den Panel-Knopf neben dem Logo (ältere Version: Optionen › „Panel koppeln“), dann „Koppeln“', pairLeft: 'noch {n} s',
+    step1: 'Uhr koppeln', step1How: 'Einmalig: Knopf tippen, dann auf der Uhr den Panel-Knopf neben dem Logo (ältere Version: Optionen)', step1Done: '{w} ist gekoppelt',
     step2: 'Match starten', step2How: 'Auf der Uhr in Padel Punto ein neues Match beginnen',
     step3: 'Spielen', step3On: '{w} ist verbunden – gleich geht’s los', step3How: 'Der Spielstand erscheint hier groß, Punkt für Punkt',
     home: 'Startseite', design: 'Design: {name}', forget: 'Entkoppeln', forgetSure: 'Wirklich entkoppeln?', pair: 'Uhr koppeln',
@@ -53,8 +53,8 @@ const TEXTS = {
     set: 'SET {n}', end: 'END', setsEnd: 'SETS · END', team: 'TEAM', sets: 'SETS', games: 'GAMES', points: 'POINTS', serve: 'SERVE',
     watchOn: '{w} connected', watchOff: '{w} not connected', noWatch: 'No watch paired',
     pairAsk: 'DOES THE WATCH SHOW THIS NUMBER?', pairTitle: 'PAIR WATCH', pairAskHow: 'Same number on the watch? Then “Yes” – otherwise “No”',
-    pairWait: 'One moment …', pairHow: 'On the watch in Padel Punto, Options › “Pair panel”, then “Pair”', pairLeft: '{n} s left',
-    step1: 'Pair watch', step1How: 'Once: tap the button, then on the watch Options › “Pair panel”', step1Done: '{w} is paired',
+    pairWait: 'One moment …', pairHow: 'On the watch, the Panel button next to the logo (older version: Options › “Pair panel”), then “Pair”', pairLeft: '{n} s left',
+    step1: 'Pair watch', step1How: 'Once: tap the button, then on the watch the Panel button next to the logo (older version: Options)', step1Done: '{w} is paired',
     step2: 'Start a match', step2How: 'Start a new match in Padel Punto on the watch',
     step3: 'Play', step3On: '{w} is connected – here we go', step3How: 'The score appears here in big, point by point',
     home: 'Home', design: 'Design: {name}', forget: 'Unpair', forgetSure: 'Really unpair?', pair: 'Pair watch',
@@ -69,8 +69,8 @@ const TEXTS = {
     set: 'SET {n}', end: 'FIN', setsEnd: 'SETS · FIN', team: 'EQUIPO', sets: 'SETS', games: 'JUEGOS', points: 'PUNTOS', serve: 'SAQUE',
     watchOn: '{w} conectado', watchOff: '{w} no conectado', noWatch: 'Ningún reloj vinculado',
     pairAsk: '¿MUESTRA EL RELOJ ESTE NÚMERO?', pairTitle: 'VINCULAR RELOJ', pairAskHow: '¿El mismo número en el reloj? Entonces «Sí», si no «No»',
-    pairWait: 'Un momento …', pairHow: 'En el reloj, en Padel Punto, Opciones › «Vincular panel» y luego «Vincular»', pairLeft: 'quedan {n} s',
-    step1: 'Vincular reloj', step1How: 'Una sola vez: toca el botón y, en el reloj, Opciones › «Vincular panel»', step1Done: '{w} está vinculado',
+    pairWait: 'Un momento …', pairHow: 'En el reloj, el botón Panel junto al logo (versión anterior: Opciones › «Vincular panel») y luego «Vincular»', pairLeft: 'quedan {n} s',
+    step1: 'Vincular reloj', step1How: 'Una sola vez: toca el botón y, en el reloj, el botón Panel junto al logo (versión anterior: Opciones)', step1Done: '{w} está vinculado',
     step2: 'Empezar partido', step2How: 'Empieza un partido nuevo en Padel Punto en el reloj',
     step3: 'Jugar', step3On: '{w} está conectado – ¡a jugar!', step3How: 'El marcador aparece aquí en grande, punto a punto',
     home: 'Inicio', design: 'Diseño: {name}', forget: 'Desvincular', forgetSure: '¿Desvincular de verdad?', pair: 'Vincular reloj',
@@ -85,8 +85,8 @@ const TEXTS = {
     set: 'SET {n}', end: 'FINE', setsEnd: 'SET · FINE', team: 'SQUADRA', sets: 'SET', games: 'GAME', points: 'PUNTI', serve: 'SERVIZIO',
     watchOn: '{w} collegato', watchOff: '{w} non collegato', noWatch: 'Nessun orologio associato',
     pairAsk: 'L’OROLOGIO MOSTRA QUESTO NUMERO?', pairTitle: 'ASSOCIA OROLOGIO', pairAskHow: 'Stesso numero sull’orologio? Allora «Sì», altrimenti «No»',
-    pairWait: 'Un momento …', pairHow: 'Sull’orologio in Padel Punto, Opzioni › «Associa panel», poi «Associa»', pairLeft: 'ancora {n} s',
-    step1: 'Associa orologio', step1How: 'Una volta sola: tocca il pulsante, poi sull’orologio Opzioni › «Associa panel»', step1Done: '{w} è associato',
+    pairWait: 'Un momento …', pairHow: 'Sull’orologio, il pulsante Panel accanto al logo (versione precedente: Opzioni › «Associa panel»), poi «Associa»', pairLeft: 'ancora {n} s',
+    step1: 'Associa orologio', step1How: 'Una volta sola: tocca il pulsante, poi sull’orologio il pulsante Panel accanto al logo (versione precedente: Opzioni)', step1Done: '{w} è associato',
     step2: 'Inizia la partita', step2How: 'Inizia una nuova partita in Padel Punto sull’orologio',
     step3: 'Gioca', step3On: '{w} è collegato – si parte', step3How: 'Il punteggio appare qui in grande, punto dopo punto',
     home: 'Home', design: 'Design: {name}', forget: 'Dissocia', forgetSure: 'Dissociare davvero?', pair: 'Associa orologio',
@@ -101,8 +101,8 @@ const TEXTS = {
     set: 'SET {n}', end: 'FIN', setsEnd: 'SETS · FIN', team: 'ÉQUIPE', sets: 'SETS', games: 'JEUX', points: 'POINTS', serve: 'SERVICE',
     watchOn: '{w} connectée', watchOff: '{w} non connectée', noWatch: 'Aucune montre associée',
     pairAsk: 'LA MONTRE AFFICHE-T-ELLE CE NOMBRE ?', pairTitle: 'ASSOCIER LA MONTRE', pairAskHow: 'Même nombre sur la montre ? Alors « Oui », sinon « Non »',
-    pairWait: 'Un instant …', pairHow: 'Sur la montre dans Padel Punto, Options › « Associer le panel », puis « Associer »', pairLeft: 'encore {n} s',
-    step1: 'Associer la montre', step1How: 'Une seule fois : touchez le bouton, puis sur la montre Options › « Associer le panel »', step1Done: '{w} est associée',
+    pairWait: 'Un instant …', pairHow: 'Sur la montre, le bouton Panel à côté du logo (ancienne version : Options › « Associer le panel »), puis « Associer »', pairLeft: 'encore {n} s',
+    step1: 'Associer la montre', step1How: 'Une seule fois : touchez le bouton, puis sur la montre le bouton Panel à côté du logo (ancienne version : Options)', step1Done: '{w} est associée',
     step2: 'Lancer un match', step2How: 'Lancez un nouveau match dans Padel Punto sur la montre',
     step3: 'Jouer', step3On: '{w} est connectée – c’est parti', step3How: 'Le score s’affiche ici en grand, point après point',
     home: 'Accueil', design: 'Design : {name}', forget: 'Dissocier', forgetSure: 'Vraiment dissocier ?', pair: 'Associer la montre',
@@ -138,6 +138,8 @@ const HOME_AFTER_MS = 3 * 60 * 1000
 // The watch reconnects by itself after short drops; only when it stays away this long (app closed
 // on the watch, watch off or out of range) the running match counts as cut off.
 const LOST_MS = 15000
+// A message this much late does not turn the match clock back.
+const LATE_MS = 5000
 const DEMO = /[?&]demo/.test(location.search)
 
 let shown = null // last state drawn
@@ -306,12 +308,15 @@ function setScore(text) {
     shown = null
   }
   // The watch sends the duration; from there the tablet counts on by itself. After a design change
-  // the app sends the last message again, so the start kept for this match wins if earlier.
+  // the app sends the last message again (same text), so the start kept for it wins if earlier; also
+  // if only a few seconds earlier, so the clock does not jump back when a message took longer. A
+  // match left on the watch and resumed later comes with less time (the break does not count).
   startedAt = Date.now() - (m.t || 0) * 1000
   try {
     const kept = JSON.parse(sessionStorage.getItem('start') || 'null')
-    if (kept && kept.id === m.id && kept.at < startedAt) startedAt = kept.at
-    sessionStorage.setItem('start', JSON.stringify({ id: m.id, at: startedAt }))
+    const same = kept && kept.id === m.id && (kept.text === text || startedAt - kept.at < LATE_MS)
+    if (same && kept.at < startedAt) startedAt = kept.at
+    sessionStorage.setItem('start', JSON.stringify({ id: m.id, at: startedAt, text }))
   } catch (e) {}
   endedAt = over ? Date.now() : null
   clearTimeout(lostTimer)
@@ -487,7 +492,7 @@ const CSS = `
   #ppPair.on { display: flex; }
   #ppPair .label2 { font: 600 calc(4 * var(--u)) Barlow; letter-spacing: .3em; color: var(--muted); }
   #ppPairCode { font: 900 calc(24 * var(--u))/1 Barlow; color: var(--lime); letter-spacing: .04em; }
-  #ppPair .how { font: 600 calc(4.4 * var(--u)) Barlow; }
+  #ppPair .how { font: 600 calc(4.4 * var(--u)) Barlow; max-width: 84vw; text-align: center; }
   #ppPairLeft { font: 600 calc(3.6 * var(--u)) Barlow; color: var(--muted); }
   #ppPair .answer { display: none; }
   #ppPair.ask .answer { display: flex; }

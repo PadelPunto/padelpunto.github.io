@@ -415,3 +415,12 @@ button.button:disabled { opacity: .5; cursor: wait; }
   .form { padding: 20px; }
   header nav { margin-left: auto; }
 }
+
+/* Guides on phones: the number sits above the text, so the text gets the full width of the card */
+@media (max-width: 480px) {
+  .step, .step:not(:has(> figure)) { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 18px; }
+  .step .number { width: 64px; margin-left: -6px; }
+  .step li, .step p { overflow-wrap: anywhere; }
+  .buzz div { padding: 14px 12px; }
+  .buzz b { font-size: 18px; }
+}

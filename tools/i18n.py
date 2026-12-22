@@ -8,8 +8,10 @@
 # Usage:
 #   python3 tools/i18n.py check     list missing and unused translations, change nothing
 #   python3 tools/i18n.py extract   add missing segments to i18n/<lang>.json (value null), drop unused
-#   python3 tools/i18n.py build     write the language menu into the English pages and build de/ es/ fr/ it/
+#   python3 tools/i18n.py build     write the language menu and the stylesheet version into the English
+#                                   pages and build de/ es/ fr/ it/ (run it after css changes too)
 # build stops with a list if a translation is missing.
+import hashlib
 import json
 import os
 import re
@@ -308,10 +310,18 @@ def check(write=False):
     return ok
 
 
+def with_css_version(src):
+    """The stylesheet link carries a hash of the file, so after a change no browser mixes the new
+    page with the old stylesheet from its cache."""
+    with open(os.path.join(ROOT, 'css', 'site.css'), 'rb') as f:
+        version = hashlib.sha256(f.read()).hexdigest()[:8]
+    return re.sub(r'(css/site\.css)(\?v=\w+)?"', r'\1?v=%s"' % version, src)
+
+
 def build():
     sources = english()
     for page, src in sources.items():
-        new = with_menus(src, page, 'en')
+        new = with_css_version(with_menus(src, page, 'en'))
         if new != src:
             open(os.path.join(ROOT, page), 'w', encoding='utf-8').write(new)
             sources[page] = new

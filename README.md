@@ -12,7 +12,7 @@ The public website of Padel Punto, served by GitHub Pages at **padelpunto.github
 | `i18n/` | the translations, one file per language: English text → translated text |
 | `fonts/` | Barlow Condensed (OFL) and Ubuntu (Ubuntu Font Licence), as WOFF2 (converted losslessly from the original TTF), with their licences |
 | `tools/` | `guide_art.py [lang]` draws the watch pictures of the guides from the simulated watch of the watch-zepp repo (needs it next to this one as `../Uhr`, or `PP_WATCH=<path>`); `i18n.py` builds the languages |
-| `panel/` | a copy of the Panel designs from `app-android` (`app/src/main/assets/designs`), shown as a live demo with `?demo&lang=en` |
+| `panel/` | a copy of the Panel designs from `app-android` (`app/src/main/assets/designs`), without `previews/`, shown as a live demo with `?demo&lang=en`. The files keep their first names: `band` Stadium, `board` Classic, `duel` Versus, `arena` Studio, `court` Pista |
 
 Open `index.html` in a browser to look at it.
 
@@ -31,10 +31,9 @@ python3 tools/i18n.py build     # writes de/ es/ fr/ it/ and the language menu; 
 ```
 
 The watch pictures per language: `PP_WATCH=<watch repo at the store version> python3 tools/guide_art.py de`
-(and `es`, `fr`, `it`). The tablet pictures are photos of a real tablet and stay English.
+(and `es`, `fr`, `it`). The tablet pictures come from `docs/images/tablet` of `app-android` and stay English.
 
 ## License
 
 [GPL-3.0](LICENSE), like the apps. The fonts keep their own licences: Barlow Condensed under the
 [SIL Open Font License](fonts/OFL-BarlowCondensed.txt), Ubuntu under the [Ubuntu Font Licence](fonts/UFL.txt).
-The Panel demo in `panel/` also uses Bebas Neue, under the [SIL Open Font License](panel/fonts/OFL-BebasNeue.txt).

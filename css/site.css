@@ -159,6 +159,12 @@ section::before { content: attr(data-word); position: absolute; right: 0; top: 4
 .app .media img { max-height: 100%; max-width: 48%; }
 .app .media.panel { padding: 0; background: none; }
 .app .media .demo { border-radius: 10px; clip-path: inset(0 round 10px); }
+.app .devices a { display: block; margin-top: 4px; color: var(--white); }
+.designs { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 20px; }
+.designs button { flex: 1 1 auto; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--tile); color: var(--white);
+  font: italic 900 17px/1 Barlow; letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
+.designs button:hover { border-color: var(--lime); }
+.designs button[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: #0b0d0f; }
 .app ul { list-style: none; margin: 0 0 28px; padding: 0; }
 .app li { display: grid; grid-template-columns: 16px 1fr; gap: 12px; padding: 6px 0; color: #c9cfd4; }
 .app li::before { content: ""; width: 9px; height: 12px; border-radius: 1px; background: var(--color); margin-top: 7px; transform: skewX(-14deg); }

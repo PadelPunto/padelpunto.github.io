@@ -6,7 +6,7 @@
 <title>Padel Punto – conta sull’orologio, guardalo in grande a bordo campo</title>
 <meta name="description" content="Padel Punto tiene il punteggio del padel sul tuo orologio Amazfit e lo mostra in diretta su un tablet a bordo campo. Gratis e open source.">
 <link rel="icon" href="../images/logo.svg">
-<link rel="stylesheet" href="../css/site.css?v=b2dde001">
+<link rel="stylesheet" href="../css/site.css?v=cd9caa02">
 <!-- alternates -->
 <link rel="alternate" hreflang="en" href="https://padelpunto.github.io/index.html">
 <link rel="alternate" hreflang="de" href="https://padelpunto.github.io/de/index.html">
@@ -59,7 +59,7 @@
         <div class="link" aria-hidden="true"><span class="bt"><svg viewBox="0 0 13 16"><path d="M1.5 4.5l9 7-4.5 3.5V1l4.5 3.5-9 7"/></svg><span>Bluetooth</span></span><span class="flow"><i></i><i></i><i></i><i></i><i></i></span></div>
         <div class="photo photo-tablet"><div class="frame">
           <img class="device" src="../images/tablet-photo.webp" alt="" width="1130" height="750">
-          <div class="demo"><iframe src="../panel/arena.html?demo&amp;lang=it" title="Padel Punto Panel, demo dal vivo" loading="lazy" tabindex="-1"></iframe></div>
+          <div class="demo"><iframe src="../panel/band.html?demo&amp;lang=it" title="Padel Punto Panel, demo dal vivo" loading="lazy" tabindex="-1"></iframe></div>
         </div></div>
       </div>
       <div class="captions">
@@ -85,9 +85,9 @@
     <div class="section-head"><span class="num">02</span><h2>Scarica</h2><span class="tag dim">Entrambe gratis</span></div>
     <div class="apps">
       <article class="app" style="--color: var(--green)">
-        <span class="tag">Per il tuo orologio</span>
+        <span class="tag">Per orologi Amazfit</span>
         <h3>Padel Punto</h3>
-        <p class="devices">Amazfit Bip 6 · Active 2 (Square) · Bip Max</p>
+        <p class="devices">Amazfit Bip 6 · Active 2 (Square) · Bip Max<a href="feedback.html">Un altro orologio? Dicci quale</a></p>
         <div class="media"><img src="../images/it/match.png" alt="Schermata partita"><img src="../images/it/serve-spin.webp" alt="Chi serve per primo?"></div>
         <ul>
           <li><span><b>Un tocco per punto</b> su grandi schede delle squadre</span></li>
@@ -100,11 +100,12 @@
       <article class="app" style="--color: var(--blue)">
         <span class="tag">Per il tablet</span>
         <h3>Padel Punto Panel</h3>
-        <p class="devices">Android 8 o successivo · con Padel Punto 2.0.0 sull’orologio</p>
-        <div class="media panel"><div class="demo"><iframe src="../panel/court.html?demo&amp;lang=it" title="Panel, design Court" loading="lazy" tabindex="-1"></iframe></div></div>
+        <p class="devices">Android 8 o successivo · con Padel Punto 2.0 o successivo sull’orologio</p>
+        <div class="media panel"><div class="demo"><iframe id="design" src="../panel/court.html?demo&amp;lang=it" title="Panel, il design scelto" loading="lazy" tabindex="-1"></iframe></div></div>
+        <div class="designs" role="group" aria-label="Design"><button data-design="band">Stadium</button><button data-design="board">Classic</button><button data-design="duel">Versus</button><button data-design="arena">Studio</button><button data-design="court" aria-pressed="true">Pista</button></div>
         <ul>
           <li><span><b>Tutti vedono il punteggio,</b> in grande e in diretta</span></li>
-          <li><span><b>Due design:</b> Arena e Court</span></li>
+          <li><span><b>Cinque design:</b> toccane uno per vederlo dal vivo</span></li>
           <li><span><b>Associa una volta,</b> poi si collega da solo</span></li>
           <li><span><b>L’orologio resta il capo</b></span></li>
         </ul>
@@ -154,6 +155,13 @@ const DEMO_WIDTH = 1280
 const fit = (frame) => { frame.querySelector('iframe').style.transform = `scale(${frame.clientWidth / DEMO_WIDTH})` }
 const observer = new ResizeObserver((entries) => entries.forEach((e) => fit(e.target)))
 document.querySelectorAll('.demo').forEach((frame) => { fit(frame); observer.observe(frame) })
+// The design buttons open another live demo; replace() keeps the back button for the page itself.
+const buttons = document.querySelectorAll('[data-design]')
+buttons.forEach((button) => button.addEventListener('click', () => {
+  const frame = document.getElementById('design')
+  frame.contentWindow.location.replace(frame.src.replace(/\w+\.html/, button.dataset.design + '.html'))
+  buttons.forEach((b) => b.setAttribute('aria-pressed', b === button))
+}))
 </script>
 </body>
 </html>

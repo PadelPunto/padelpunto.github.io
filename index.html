@@ -173,9 +173,21 @@
 <script>
 // Scale each live demo from its real tablet size down to the width of its frame.
 const DEMO_WIDTH = 1280
-const fit = (frame) => { frame.querySelector('iframe').style.transform = `scale(${frame.clientWidth / DEMO_WIDTH})` }
+// The LED dots of the demo stay DOT pixels wide on this page, else they blur into a smooth area.
+const DOT = 4
+const fit = (frame) => {
+  const demo = frame.querySelector('iframe')
+  const scale = frame.clientWidth / DEMO_WIDTH
+  demo.style.transform = `scale(${scale})`
+  // contentDocument is null when the page is opened as a file: then the dots keep their size
+  if (scale && demo.contentDocument) demo.contentDocument.documentElement.style.setProperty('--dot', Math.max(5, DOT / scale) + 'px')
+}
 const observer = new ResizeObserver((entries) => entries.forEach((e) => fit(e.target)))
-document.querySelectorAll('.demo').forEach((frame) => { fit(frame); observer.observe(frame) })
+document.querySelectorAll('.demo').forEach((frame) => {
+  fit(frame)
+  observer.observe(frame)
+  frame.querySelector('iframe').addEventListener('load', () => fit(frame)) // also after a change of design
+})
 // The design buttons open another live demo; replace() keeps the back button for the page itself.
 const buttons = document.querySelectorAll('[data-design]')
 buttons.forEach((button) => button.addEventListener('click', () => {

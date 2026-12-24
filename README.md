@@ -11,7 +11,7 @@ The public website of Padel Punto, served by GitHub Pages at **padelpunto.github
 | `de/`, `es/`, `fr/`, `it/` | the translated pages, **built** by `tools/i18n.py`: don't edit them |
 | `i18n/` | the translations, one file per language: English text → translated text |
 | `fonts/` | Barlow Condensed (OFL) and Ubuntu (Ubuntu Font Licence), as WOFF2 (converted losslessly from the original TTF), with their licences |
-| `tools/` | `guide_art.py [lang]` draws the watch pictures of the guides from the simulated watch of the watch-zepp repo (needs it next to this one as `../Uhr`, or `PP_WATCH=<path>`); `share_art.py` draws `images/share.jpg`, the picture shown for a shared link; `i18n.py` builds the languages |
+| `tools/` | `guide_art.py [lang]` draws the watch pictures of the guides from the simulated watch of the watch-zepp repo (needs it next to this one as `../Uhr`, or `PP_WATCH=<path>`); `share_art.py` draws `images/share.jpg`, the picture shown for a shared link; `i18n.py` builds the languages; `panel_link.py` points the download button at the newest Panel release (run it after every Panel release) |
 | `panel/` | a copy of the Panel designs from `app-android` (`app/src/main/assets/designs`), without `previews/`, shown as a live demo with `?demo&lang=en`. The files keep their first names: `band` Stadium, `board` Classic, `duel` Versus, `arena` Studio, `court` Pista |
 
 Open `index.html` in a browser to look at it. The LED dots of the live demo only get their size

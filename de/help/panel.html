@@ -6,7 +6,7 @@
 <title>Panel einrichten – Padel Punto</title>
 <meta name="description" content="Padel Punto Panel auf einem Android-Tablet installieren und mit deiner Uhr koppeln.">
 <link rel="icon" href="../../images/logo.svg">
-<link rel="stylesheet" href="../../css/site.css?v=cd9caa02">
+<link rel="stylesheet" href="../../css/site.css?v=32f15d5c">
 <!-- alternates -->
 <link rel="alternate" hreflang="en" href="https://padelpunto.github.io/help/panel.html">
 <link rel="alternate" hreflang="de" href="https://padelpunto.github.io/de/help/panel.html">
@@ -53,9 +53,9 @@
       <div class="number">1</div>
       <div><h2>Was du brauchst</h2>
         <div class="ways even">
-          <div class="way" style="--color: var(--blue)"><span class="tag">Tablet</span><h3>Android 8+</h3><p>Jedes Android-Tablet oder -Handy mit Bluetooth. Größer ist besser am Platz.</p></div>
+          <div class="way" style="--color: var(--blue)"><span class="tag">Tablet oder Handy</span><h3>Android 8+</h3><p>Jedes Android-Tablet oder -Handy mit Bluetooth. Am Platz gilt: je größer, desto besser. Nicht für iPhone oder iPad.</p></div>
           <div class="way" style="--color: var(--green)"><span class="tag">Uhr</span><h3>Padel Punto 2.0+</h3><p>Aus dem Zepp App Store, siehe <a href="first-steps.html">Erste Schritte</a>.</p></div>
-          <div class="way"><span class="tag dim">Sonst nichts</span><h3>Kein WLAN</h3><p>Kein Handy, kein Internet, kein Konto: Uhr und Tablet sprechen direkt per Bluetooth.</p></div>
+          <div class="way"><span class="tag dim">Sonst nichts</span><h3>Kein WLAN</h3><p>Kein Internet, kein Konto: Uhr und Panel sprechen direkt per Bluetooth.</p></div>
         </div>
       </div>
     </div>
@@ -63,12 +63,27 @@
     <div class="step" id="install">
       <div class="number">2</div>
       <div><h2>Panel installieren</h2>
-        <ol><li>Lade auf dem Tablet <b>PadelPuntoPanel-….apk</b> aus den <a href="https://github.com/PadelPunto/app-android/releases/latest">Releases</a>.</li>
-        <li>Öffne sie; erlaube die Installation aus dieser Quelle, wenn Android fragt.</li>
+        <p class="lead">Direkt von hier, auf dem Tablet oder Handy, das den Spielstand zeigen soll.</p>
+        <div class="buttons"><a class="button primary" href="https://github.com/PadelPunto/app-android/releases/download/v1.1.2/PadelPuntoPanel-1.1.2.apk">Panel laden</a></div>
+        <ol><li>Tippe auf <b>Panel laden</b>. Fragt der Browser, ob du die Datei behalten willst, behalte sie.</li>
+        <li><b>Öffne</b> die Datei: Tippe auf die Download-Meldung oder suche sie unter <b>Downloads</b>.</li>
+        <li>Beim ersten Mal fragt Android, ob dein Browser Apps installieren darf. <b>Erlaube</b> es, geh zurück und tippe auf <b>Installieren</b>.</li>
         <li>Starte <b>Padel Punto Panel</b> und erlaube <b>Geräte in der Nähe</b> (Bluetooth).</li></ol>
-        <p class="note">Updates installieren sich über die alte Version und behalten die Kopplung.</p>
+        <p class="note"><b>Updates</b> gehen genauso: Sie installieren sich über die alte Version, die Kopplung bleibt.</p>
       </div>
-      <figure class="wide"><img src="../../images/guide/home.png" alt="Die Startseite von Panel" loading="lazy"></figure>
+      <figure class="qr"><img src="../../images/de/qr-panel.svg" alt="QR-Code: diese Anleitung" width="200" height="200"><figcaption>Du liest am Computer? Scanne das mit dem Tablet oder Handy.</figcaption></figure>
+    </div>
+
+    <div class="step" id="blocked">
+      <div class="number">?</div>
+      <div><h2>Android blockiert es?</h2>
+        <p>Das ist normal: Android ist bei jeder App vorsichtig, die nicht aus dem Play Store kommt. Die Namen können je nach Gerät etwas anders sein.</p>
+        <div class="ways even">
+          <div class="way"><span class="tag dim">Alle Geräte</span><h3>Play Protect warnt</h3><p>Tippe auf <b>Weitere Details</b>, dann auf <b>Trotzdem installieren</b>.</p></div>
+          <div class="way"><span class="tag dim">Samsung</span><h3>Automatischer Blocker</h3><p>Einstellungen › <b>Sicherheit und Datenschutz</b> › <b>Automatischer Blocker</b>: ausschalten, Panel installieren, wieder einschalten.</p></div>
+          <div class="way"><span class="tag dim">Danach</span><h3>Wieder absichern</h3><p>Wenn du magst, nimm dem Browser die Erlaubnis zum Installieren wieder weg. Panel läuft weiter.</p></div>
+        </div>
+      </div>
     </div>
 
     <div class="step" id="pair">

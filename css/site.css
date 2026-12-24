@@ -265,6 +265,11 @@ header nav a.feedback:hover { background: var(--lime); color: var(--ink); }
 .step > figure { margin: 0; justify-self: center; align-self: center; }
 .step > figure img { display: block; max-width: 100%; max-height: 260px; filter: drop-shadow(0 16px 26px rgba(0,0,0,.6)); }
 .step > figure.wide img { max-height: 200px; }
+.step .buttons { justify-content: flex-start; margin: 18px 0; padding-left: 6px; }
+.step .button.primary { color: var(--ink); }
+.step > figure.qr { text-align: center; }
+.step > figure.qr img { width: 200px; border-radius: 12px; margin: 0 auto 12px; filter: none; }
+.step > figure.qr figcaption { font-size: 15px; color: var(--muted); max-width: 220px; }
 .step:not(:has(> figure)) { grid-template-columns: 110px 1fr; }
 kbd { font: 700 15px Ubuntu; background: var(--tile); border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; color: var(--white); }
 .rules { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 16px; }
@@ -430,3 +435,6 @@ button.button:disabled { opacity: .5; cursor: wait; }
   .buzz div { padding: 14px 12px; }
   .buzz b { font-size: 18px; }
 }
+
+/* On a phone or an upright tablet the guide is already where it belongs, so no QR code */
+@media (max-width: 860px) { .step > figure.qr { display: none; } }

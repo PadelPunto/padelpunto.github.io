@@ -221,8 +221,21 @@ def alternates(page, lang):
     return '\n' + '\n'.join(links) + '\n'
 
 
+def share(src, page, lang):
+    """What messengers show for a shared link: title and description of the page, one picture for all."""
+    base = 'https://padelpunto.github.io/'
+    title = re.search(r'<title>(.*?)</title>', src, re.S).group(1)
+    about = re.search(r'<meta name="description" content="([^"]*)"', src).group(1)
+    tags = [('type', 'website'), ('site_name', 'Padel Punto'), ('title', title.replace('"', '&quot;')), ('description', about),
+            ('url', base + ('' if lang == 'en' else lang + '/') + re.sub(r'(^|/)index\.html$', r'\1', page)),
+            ('image', base + 'images/share.jpg'), ('image:width', '1200'), ('image:height', '630'), ('image:alt', 'Padel Punto')]
+    lines = ['<meta property="og:%s" content="%s">' % t for t in tags]
+    return '\n' + '\n'.join(lines + ['<meta name="twitter:card" content="summary_large_image">']) + '\n'
+
+
 def with_menus(src, page, lang):
     src = block(src, 'languages', menu(page, lang))
+    src = block(src, 'share', share(src, page, lang))
     return block(src, 'alternates', alternates(page, lang))
 
 

@@ -1,0 +1,22 @@
+# Checks links, translations and the download button on every push to main and on every pull request.
+# It does not hold a page back: GitHub Pages publishes main by itself, so run tools/check.py before a push.
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Links, translations, download button
+        run: python3 tools/check.py
